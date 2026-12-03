@@ -45,3 +45,9 @@ A project card with a hover clip uses this pattern (the video only downloads on 
 ## Translations
 
 Any element with `data-i18n="key"` is filled from `translations[lang][key]`. When adding text, add the key to all five languages.
+
+## CV
+
+- `assets/VL_CV_26Q4_ENG.pdf`: the PDF linked from the site's "Download CV" buttons
+- `cv/VL_CV_26Q4_ENG.docx`: editable Word version
+- `cv/build-cv.js`: script that generates the .docx (`npm install docx`, then `node cv/build-cv.js cv/VL_CV_26Q4_ENG.docx`); export to PDF from Word or LibreOffice
