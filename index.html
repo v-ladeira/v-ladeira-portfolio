@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Vitor Ladeira | Aerospace Engineering Student</title>
+    <meta name="description" content="Portfolio of Vitor Ladeira, Aerospace Engineering student at Universidade do Minho: CAD modeling (CATIA, SolidWorks), FEM simulation, data analysis and web development.">
+    <meta name="author" content="Vitor Ladeira">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vitor Ladeira | Aerospace Engineering Student">
+    <meta property="og:description" content="CAD modeling, FEM simulation, data analysis and web development projects.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A30002'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3EVL%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
@@ -582,7 +592,7 @@
                 smartBackspace: true
             });
         }
-        // initTyped is called via setLanguage('en') on DOMContentLoaded below
+        // initTyped is called via setLanguage() on DOMContentLoaded below
 
         // ============ PARTICLES.JS CONFIGURATION ============
         window.addEventListener('load', () => {
@@ -1281,6 +1291,21 @@
                 btn.classList.toggle('border-primary', active);
             });
             initTyped(lang);
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+
+        // Saved choice first, then the browser's preferred language, then English
+        function initialLanguage() {
+            try {
+                const saved = localStorage.getItem('lang');
+                if (saved && translations[saved]) return saved;
+            } catch (e) {}
+            const prefs = navigator.languages || [navigator.language || 'en'];
+            for (const l of prefs) {
+                const code = String(l).slice(0, 2).toLowerCase();
+                if (translations[code]) return code;
+            }
+            return 'en';
         }
 
         // Desktop dropdown toggle
@@ -1311,8 +1336,7 @@
             setDropOpen(false);
         });
 
-        // Init at EN on load
-        document.addEventListener('DOMContentLoaded', () => setLanguage('en'));
+        document.addEventListener('DOMContentLoaded', () => setLanguage(initialLanguage()));
 
         // ============ PROJECT MEDIA — PLAY ON HOVER (OR WHEN VISIBLE ON TOUCH) ============
         // Videos load lazily (preload="none" + data-src), so they cost nothing until needed.
