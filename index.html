@@ -11,7 +11,7 @@
     <meta property="og:title" content="Vitor Ladeira | Aerospace Engineering Student">
     <meta property="og:description" content="CAD modeling, FEM simulation, data analysis and web development projects.">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23A30002'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23fff' text-anchor='middle'%3EVL%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FF5F1F'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%23000' text-anchor='middle'%3EVL%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
         if (typeof tailwind !== 'undefined') tailwind.config = {
             theme: {
                 extend: {
-                    colors: { primary: '#A30002' },
+                    colors: { primary: { DEFAULT: '#FF5F1F', dark: '#E64A0A', light: '#FF8A50' } },
                     fontFamily: { sans: ['Inter', 'sans-serif'] }
                 }
             }
@@ -52,12 +52,12 @@
             background-color: #000000;
             background-image:
                 url('assets/dots-pattern.webp'),
-                radial-gradient(circle at 50% 12%, rgba(255, 67, 67, 0.14), transparent 22%),
-                radial-gradient(circle at 85% 95%, rgba(211, 39, 39, 0.12), transparent 35%);
+                radial-gradient(circle at 50% 12%, rgba(255, 95, 31, 0.10), transparent 22%),
+                radial-gradient(circle at 85% 95%, rgba(255, 95, 31, 0.07), transparent 35%);
             background-position: 50% 100%, 50% 18%, 80% 92%;
             background-repeat: repeat, no-repeat, no-repeat;
             background-size: 30px, 160% 160%, 180% 180%;
-            color: #e5e7eb;
+            color: #e5e5e5;
             overflow-x: hidden;
         }
 
@@ -66,16 +66,16 @@
             transition: all 0.3s ease;
         }
 
-        /* Gradient animated text on name (red tones only) */
+        /* Gradient animated text on name (orange tones) */
         .gradient-text {
-            background: linear-gradient(90deg, #ff6b6b, #ff2b2b, #c00000, #ff0909, #ff6b6b);
+            background: linear-gradient(90deg, #FFB088, #FF8A50, #FF5F1F, #FF7A3D, #FFB088);
             background-size: 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: shine-red 5s linear infinite;
+            animation: shine 6s linear infinite;
         }
-        @keyframes shine-red {
+        @keyframes shine {
             0% { background-position: 0%; }
             50% { background-position: 150%; }
             100% { background-position: 300%; }
@@ -83,9 +83,9 @@
 
         /* Underlying typed text accent */
         #typed {
-            color: #ff6b6b !important;
-            text-shadow: 0 0 8px rgba(255, 107, 107, 0.85), 0 0 14px rgba(255, 16, 16, 0.8), 0 0 24px rgba(169, 0, 0, 0.65);
-            font-weight: 700;
+            color: #FF8A50;
+            text-shadow: 0 0 14px rgba(255, 95, 31, 0.35);
+            font-weight: 600;
         }
 
         /* Particles.js background */
@@ -99,17 +99,43 @@
             z-index: 1;
             pointer-events: none;
             transform: translateX(-50%);
-        }
-        #particles-js::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, transparent 12%, transparent 88%, rgba(0,0,0,0.92) 100%);
+            -webkit-mask-image: radial-gradient(ellipse 55% 65% at 50% 42%, #000 35%, transparent 100%);
+                    mask-image: radial-gradient(ellipse 55% 65% at 50% 42%, #000 35%, transparent 100%);
         }
         .hero-container {
             position: relative;
             z-index: 2;
+        }
+
+        /* Card surface: neutral, slightly translucent (replaces navy cards) */
+        .surface {
+            background: linear-gradient(180deg, rgba(28, 28, 28, 0.72), rgba(16, 16, 16, 0.72));
+            border: 1px solid #262626;
+            border-radius: 0.75rem;
+        }
+        .surface-hover {
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .surface-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 95, 31, 0.6);
+            box-shadow: 0 12px 32px -12px rgba(255, 95, 31, 0.25);
+        }
+
+        /* Section headings with a short orange rule */
+        .section-title {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-size: 1.5rem; font-weight: 600; color: #fff; margin-bottom: 1.5rem;
+        }
+        .section-title::before {
+            content: ''; width: 1.75rem; height: 3px; border-radius: 2px;
+            background: #FF5F1F; flex-shrink: 0;
+        }
+
+        .cv-card {
+            background:
+                radial-gradient(ellipse 80% 120% at 50% 0%, rgba(255, 95, 31, 0.12), transparent 70%),
+                linear-gradient(180deg, rgba(28, 28, 28, 0.72), rgba(16, 16, 16, 0.72));
         }
 
         /* Project media: static poster, video fades in while playing */
@@ -127,14 +153,14 @@
         /* ── Skill Carousel ── */
         #skill-carousel { position: relative; width: 100%; }
         .carousel-viewport { overflow: hidden; position: relative; width: 100%; }
-        .carousel-track { position: relative; width: 100%; }
+        .carousel-track { position: relative; width: 100%; min-height: 420px; transition: height 0.3s ease; }
         .skill-card {
             position: absolute;
             top: 0;
             left: 50%;
-            background: #071025;
-            border: 1px solid #1f2937;
-            border-radius: 0.5rem;
+            background: linear-gradient(180deg, #1a1a1a, #121212);
+            border: 1px solid #262626;
+            border-radius: 0.75rem;
             padding: 1.5rem;
             overflow-y: auto;
             will-change: transform, opacity;
@@ -144,18 +170,23 @@
             box-sizing: border-box;
         }
         .skill-card::-webkit-scrollbar { width: 3px; }
-        .skill-card::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
-        .skill-card-accent { height: 3px; border-radius: 2px; margin-bottom: 1rem; }
-        .skill-card h3 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin-bottom: 0.25rem; }
-        .skill-card-desc { font-size: 0.78rem; color: #64748b; margin-bottom: 1rem; }
+        .skill-card::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        .skill-card-accent { height: 3px; width: 2.5rem; border-radius: 2px; margin-bottom: 1rem; background: #FF5F1F; }
+        .skill-card h3 { font-size: 1.15rem; font-weight: 700; color: #fafafa; margin-bottom: 0.25rem; }
+        .skill-card-desc { font-size: 0.8rem; color: #737373; margin-bottom: 1rem; }
         .skill-subcat-label {
-            font-size: 0.72rem; color: #475569; text-transform: uppercase;
+            font-size: 0.7rem; color: #737373; text-transform: uppercase; font-weight: 600;
             letter-spacing: 0.06em; margin: 0.75rem 0 0.35rem;
         }
         .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
         .skill-pill {
-            border-radius: 9999px; padding: 3px 10px;
-            font-weight: 500; line-height: 1.4; border: 1px solid transparent;
+            border-radius: 9999px; padding: 3px 10px; font-size: 0.8rem;
+            font-weight: 500; line-height: 1.4;
+            color: #a3a3a3; background: rgba(255, 255, 255, 0.04); border: 1px solid #2e2e2e;
+        }
+        /* Strongest skills (score >= 8) get the accent */
+        .skill-pill.is-strong {
+            color: #FFB088; background: rgba(255, 95, 31, 0.10); border-color: rgba(255, 95, 31, 0.35);
         }
         .carousel-controls {
             display: flex; align-items: center; justify-content: center;
@@ -163,43 +194,44 @@
         }
         .carousel-btn {
             width: 36px; height: 36px; border-radius: 50%;
-            border: 1px solid #1f2937; background: rgba(7, 16, 37, 0.6);
-            color: #e5e7eb; font-size: 1.4rem; line-height: 1;
+            border: 1px solid #2e2e2e; background: rgba(23, 23, 23, 0.8);
+            color: #e5e5e5; font-size: 1.4rem; line-height: 1;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: border-color 0.2s, background 0.2s;
         }
-        .carousel-btn:hover { border-color: #A30002; background: rgba(163, 0, 2, 0.1); }
+        .carousel-btn:hover { border-color: #FF5F1F; background: rgba(255, 95, 31, 0.1); color: #FF8A50; }
         .carousel-dots { display: flex; gap: 8px; }
         .carousel-dot {
             width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0;
-            background: #1e293b; transition: background 0.3s, transform 0.3s; cursor: pointer;
+            background: #333; transition: background 0.3s, width 0.3s; cursor: pointer;
         }
-        .carousel-dot.active { background: #A30002; transform: scale(1.3); }
+        .carousel-dot.active { background: #FF5F1F; width: 20px; border-radius: 4px; }
 
         /* Desktop: 3 cards side by side */
         @media (min-width: 769px) {
-            .carousel-track { height: 600px; }
-            .skill-card { width: 35%; }
+            /* Card is 31% wide; side cards sit 33% of the container away from centre */
+            .skill-card { width: 31%; }
             .skill-card[data-pos="0"] {
                 transform: translateX(-50%);
                 opacity: 1; z-index: 10;
-                border-color: #334155;
-                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                border-color: rgba(255, 95, 31, 0.45);
+                box-shadow: 0 16px 40px -16px rgba(255, 95, 31, 0.25), 0 8px 32px rgba(0,0,0,0.5);
             }
             .skill-card[data-pos="-1"] {
-                transform: translateX(-161.3%);
-                opacity: 0.6; z-index: 9; cursor: pointer;
+                transform: translateX(-156.45%) scale(0.94);
+                opacity: 0.5; z-index: 9; cursor: pointer;
             }
             .skill-card[data-pos="1"] {
-                transform: translateX(61.3%);
-                opacity: 0.6; z-index: 9; cursor: pointer;
+                transform: translateX(56.45%) scale(0.94);
+                opacity: 0.5; z-index: 9; cursor: pointer;
             }
+            .skill-card[data-pos="-1"]:hover, .skill-card[data-pos="1"]:hover { opacity: 0.75; }
             .skill-card[data-pos="-2"] {
-                transform: translateX(-272.6%);
+                transform: translateX(-262.9%) scale(0.9);
                 opacity: 0; z-index: 8; pointer-events: none;
             }
             .skill-card[data-pos="2"] {
-                transform: translateX(172.6%);
+                transform: translateX(162.9%) scale(0.9);
                 opacity: 0; z-index: 8; pointer-events: none;
             }
         }
@@ -215,7 +247,7 @@
 
         /* Visible keyboard focus */
         a:focus-visible, button:focus-visible {
-            outline: 2px solid #ff6b6b;
+            outline: 2px solid #FF8A50;
             outline-offset: 2px;
         }
 
@@ -224,7 +256,6 @@
 
         /* Mobile: 1 card + stacked depth */
         @media (max-width: 768px) {
-            .carousel-track { height: 460px; }
             .skill-card { width: 92%; }
             .skill-card[data-pos="0"] {
                 transform: translateX(-50%) scale(1) rotateZ(0deg);
@@ -246,15 +277,15 @@
         }
     </style>
 </head>
-<body class="bg-black text-gray-100 font-sans antialiased">
+<body class="bg-black text-neutral-100 font-sans antialiased">
     <!-- NAVBAR -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-md border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-md border-b border-neutral-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#home" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-white font-bold">VL</div>
+                <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-black font-bold">VL</div>
                 <span class="sr-only">Vitor Ladeira</span>
             </a>
-            <div class="hidden md:flex items-center gap-6 text-gray-200">
+            <div class="hidden md:flex items-center gap-6 text-neutral-200">
                 <a href="#about" data-section="about" data-i18n="nav.about" class="nav-link hover:text-primary transition-colors duration-300">About</a>
                 <a href="#projects" data-section="projects" data-i18n="nav.projects" class="nav-link hover:text-primary transition-colors duration-300">Projects</a>
                 <a href="#skills" data-section="skills" data-i18n="nav.skills" class="nav-link hover:text-primary transition-colors duration-300">Skills</a>
@@ -262,21 +293,21 @@
                 <a href="#cv" data-section="cv" data-i18n="nav.cv" class="nav-link hover:text-primary transition-colors duration-300">CV</a>
                 <a href="#contact" data-section="contact" data-i18n="nav.contact" class="nav-link hover:text-primary transition-colors duration-300">Contact</a>
                 <div class="relative" id="lang-switcher-desktop">
-                    <button type="button" id="lang-btn-desktop" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown-desktop" aria-label="Change language" class="flex items-center gap-1 text-gray-400 hover:text-primary transition-colors duration-300 text-sm font-medium border border-gray-700 rounded px-2 py-1 hover:border-primary">
+                    <button type="button" id="lang-btn-desktop" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown-desktop" aria-label="Change language" class="flex items-center gap-1 text-neutral-400 hover:text-primary transition-colors duration-300 text-sm font-medium border border-neutral-700 rounded px-2 py-1 hover:border-primary">
                         <span id="lang-label-desktop">EN</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                     </button>
-                    <div id="lang-dropdown-desktop" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-md shadow-lg overflow-hidden z-50 min-w-[56px]">
-                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">EN</button>
-                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">PT</button>
-                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">DE</button>
-                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">FR</button>
-                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">ES</button>
+                    <div id="lang-dropdown-desktop" class="hidden absolute right-0 top-full mt-1 bg-neutral-900 border border-neutral-700 rounded-md shadow-lg overflow-hidden z-50 min-w-[56px]">
+                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">EN</button>
+                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">PT</button>
+                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">DE</button>
+                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">FR</button>
+                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">ES</button>
                     </div>
                 </div>
             </div>
             <div class="md:hidden">
-                <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-md text-gray-200 hover:bg-white/5 focus:outline-none">
+                <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-md text-neutral-200 hover:bg-white/5 focus:outline-none">
                     <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
@@ -295,13 +326,13 @@
                 <a href="#experience" data-i18n="nav.experience" class="block py-2 px-3 rounded hover:bg-white/5">Experience</a>
                 <a href="#cv" data-i18n="nav.cv" class="block py-2 px-3 rounded hover:bg-white/5">CV</a>
                 <a href="#contact" data-i18n="nav.contact" class="block py-2 px-3 rounded hover:bg-white/5">Contact</a>
-                <div class="border-t border-gray-800 pt-3 mt-1">
+                <div class="border-t border-neutral-800 pt-3 mt-1">
                     <div class="flex gap-2 flex-wrap">
-                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">EN</button>
-                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">PT</button>
-                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">DE</button>
-                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">FR</button>
-                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">ES</button>
+                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">EN</button>
+                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">PT</button>
+                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">DE</button>
+                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">FR</button>
+                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">ES</button>
                     </div>
                 </div>
             </div>
@@ -310,43 +341,43 @@
 
     <main id="home" class="pt-24">
         <!-- HERO with Particles background -->
-        <section class="max-w-5xl mx-auto px-6 py-16 text-center relative overflow-visible">
+        <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 text-center relative overflow-visible">
             <div id="particles-js"></div>
             <div class="hero-container relative z-10">
                 <h1 class="text-4xl sm:text-5xl font-extrabold text-white gradient-text">Vitor Ladeira</h1>
-                <p class="mt-3 text-lg text-gray-300">
-                    <span id="typed" class="text-indigo-400"></span>
+                <p class="mt-3 text-lg text-neutral-300">
+                    <span id="typed"></span>
                 </p>
-                <p class="mt-4 text-gray-300 max-w-2xl mx-auto" data-i18n="hero.description">Aspiring aerospace engineer with international academic and professional experience, combining strong analytical ability, adaptability, and teamwork.</p>
+                <p class="mt-4 text-neutral-300 max-w-2xl mx-auto" data-i18n="hero.description">Aspiring aerospace engineer with international academic and professional experience, combining strong analytical ability, adaptability, and teamwork.</p>
                 <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#projects" data-i18n="hero.view-projects" class="inline-flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-md shadow hover:-translate-y-1 transform transition duration-300 ease-in-out">View Projects</a>
-                    <a href="./assets/VL_CV 26Q1 (ENG).pdf" download data-i18n="hero.download-cv" class="inline-flex items-center gap-2 border border-gray-700 text-gray-100 px-5 py-3 rounded-md hover:border-primary hover:text-primary transition duration-300 ease-in-out">Download CV</a>
+                    <a href="#projects" data-i18n="hero.view-projects" class="inline-flex w-52 sm:w-auto justify-center items-center gap-2 bg-primary text-black font-semibold px-5 py-3 rounded-md shadow-lg shadow-primary/20 hover:bg-primary-light hover:-translate-y-1 transform transition duration-300 ease-in-out">View Projects</a>
+                    <a href="./assets/VL_CV 26Q1 (ENG).pdf" download data-i18n="hero.download-cv" class="inline-flex w-52 sm:w-auto justify-center items-center gap-2 border border-neutral-700 text-neutral-100 px-5 py-3 rounded-md hover:border-primary hover:text-primary transition duration-300 ease-in-out">Download CV</a>
                 </div>
             </div>
         </section>
 
         <!-- ABOUT -->
-        <section id="about" class="max-w-5xl mx-auto px-6 py-12">
-            <div class="bg-[#0b1220]/60 border border-gray-800 rounded-lg p-6">
-                <h2 class="text-2xl font-semibold mb-4 text-white" data-i18n="about.heading">About</h2>
-                <p class="text-gray-300" data-i18n="about.text">Hi! I’m an aspiring aerospace engineer with international academic and professional experience. I'm driven by my own curiosity and a passion for problem-solving. I’m currently studying Aerospace Engineering at the Universidade do Minho, after beginning my journey in Aeronautical Engineering in Brazil. Along the way, I’ve developed strong analytical skills, adaptability, and a collaborative mindset. Through internships and international experiences, I’ve gained hands-on experience in data management, CAD modeling, and working in tandem with diverse, cross-cultural teams.</p>
+        <section id="about" class="max-w-6xl mx-auto px-6 py-12">
+            <h2 class="section-title" data-i18n="about.heading">About</h2>
+            <div class="surface p-6 sm:p-8">
+                <p class="text-neutral-300 leading-relaxed" data-i18n="about.text">Hi! I’m an aspiring aerospace engineer with international academic and professional experience. I'm driven by my own curiosity and a passion for problem-solving. I’m currently studying Aerospace Engineering at the Universidade do Minho, after beginning my journey in Aeronautical Engineering in Brazil. Along the way, I’ve developed strong analytical skills, adaptability, and a collaborative mindset. Through internships and international experiences, I’ve gained hands-on experience in data management, CAD modeling, and working in tandem with diverse, cross-cultural teams.</p>
             </div>
         </section>
 
         <!-- PROJECTS -->
         <section id="projects" class="max-w-6xl mx-auto px-6 py-12">
-            <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="projects.heading">Projects</h2>
+            <h2 class="section-title" data-i18n="projects.heading">Projects</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Project 1 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <div class="hover-media relative w-full h-48 overflow-hidden">
                         <img src="assets/VitastiqSite.webp" alt="Vitastiq website preview" width="566" height="300" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
                         <video data-src="assets/VitastiqSite.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Website Development</h3>
-                    <p class="text-sm text-gray-400 mt-1" data-i18n="proj1.type">Web Development</p>
-                    <p class="mt-3 text-gray-300" data-i18n="proj1.desc">Some personal and some joint websites built with HTML5, TailwindCSS, and modern web design principles. Showcasing professional work and expertise. Examples include:<br>
+                    <p class="text-sm text-neutral-400 mt-1" data-i18n="proj1.type">Web Development</p>
+                    <p class="mt-3 text-neutral-300" data-i18n="proj1.desc">Some personal and some joint websites built with HTML5, TailwindCSS, and modern web design principles. Showcasing professional work and expertise. Examples include:<br>
                         <a href="https://vitastiq.pt/" target="_blank" rel="noopener noreferrer" class="text-primary">Vitastiq.pt</a> |
                         <a href="https://teoricar.com.br/" target="_blank" rel="noopener noreferrer" class="text-primary">Teoricar.com.br</a> |
                         <a href="https://www.vtec.com.br/" target="_blank" rel="noopener noreferrer" class="text-primary">VTEC.com.br</a> <em>(WIP)</em>
@@ -355,28 +386,28 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <div class="hover-media relative w-full h-48 overflow-hidden">
                         <img src="assets/CessnaCATIA.webp" alt="Cessna aircraft CAD model in CATIA V6" width="1000" height="470" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
                         <video data-src="assets/CessnaCATIA.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Cessna Aircraft CAD Model</h3>
-                    <p class="text-sm text-gray-400 mt-1" data-i18n="proj2.type">CAD Modeling | CATIA V6</p>
-                    <p class="mt-3 text-gray-300" data-i18n="proj2.desc">Detailed 3D CAD model of a Cessna aircraft designed in CATIA V6 for academic project. Demonstrates proficiency in parametric design and aerospace component modeling.</p>
+                    <p class="text-sm text-neutral-400 mt-1" data-i18n="proj2.type">CAD Modeling | CATIA V6</p>
+                    <p class="mt-3 text-neutral-300" data-i18n="proj2.desc">Detailed 3D CAD model of a Cessna aircraft designed in CATIA V6 for academic project. Demonstrates proficiency in parametric design and aerospace component modeling.</p>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <div class="hover-media relative w-full h-48 overflow-hidden">
                         <img src="assets/FEM3dx.webp" alt="FEM structural analysis stress plot" width="1000" height="562" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
                         <video data-src="assets/FEM_Topology.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">FEM Structural Analysis</h3>
-                    <p class="text-sm text-gray-400 mt-1" data-i18n="proj3.type">FEM Simulation | Autodesk Fusion</p>
-                    <p class="mt-3 text-gray-300" data-i18n="proj3.desc">Finite Element Method (FEM) simulation and structural analysis performed in Autodesk Fusion. Analyzing stress distribution and preparing for topology optimization for academic project.</p>
+                    <p class="text-sm text-neutral-400 mt-1" data-i18n="proj3.type">FEM Simulation | Autodesk Fusion</p>
+                    <p class="mt-3 text-neutral-300" data-i18n="proj3.desc">Finite Element Method (FEM) simulation and structural analysis performed in Autodesk Fusion. Analyzing stress distribution and preparing for topology optimization for academic project.</p>
                     </div>
                 </div>
             </div>
@@ -384,7 +415,7 @@
 
         <!-- SKILLS -->
         <section id="skills" class="max-w-6xl mx-auto px-6 py-12">
-            <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="skills.heading">Skills</h2>
+            <h2 class="section-title" data-i18n="skills.heading">Skills</h2>
             <div id="skill-carousel" role="region" aria-roledescription="carousel" aria-label="Skills by category" tabindex="0">
                 <div class="carousel-viewport">
                     <div class="carousel-track" id="carousel-track"></div>
@@ -399,159 +430,168 @@
 
         <!-- CERTIFICATIONS -->
         <section id="certifications" class="max-w-6xl mx-auto px-6 py-12">
-            <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="certs.heading">Certifications & Training</h2>
+            <h2 class="section-title" data-i18n="certs.heading">Certifications & Training</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Certification 1 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <img src="assets/PBIGastosCensurado.webp" alt="Power BI Training" width="1000" height="834" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">PBI Descobridor</h3>
-                        <p class="text-sm text-gray-400 mt-1" data-i18n="cert1.type">Power BI Training</p>
-                        <p class="mt-3 text-gray-300" data-i18n="cert1.desc">Comprehensive training in Power BI for data analysis and visualization.</p>
+                        <p class="text-sm text-neutral-400 mt-1" data-i18n="cert1.type">Power BI Training</p>
+                        <p class="mt-3 text-neutral-300" data-i18n="cert1.desc">Comprehensive training in Power BI for data analysis and visualization.</p>
                     </div>
                 </div>
 
                 <!-- Certification 2 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <img src="assets/ScreenshotANSA.webp" alt="ANSA Training" width="1000" height="670" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">ANSA Training</h3>
-                        <p class="text-sm text-gray-400 mt-1" data-i18n="cert2.type">Mesh modeling for dynamic simulation</p>
-                        <p class="mt-3 text-gray-300" data-i18n="cert2.desc">Training in mesh modeling for CFD and FEM simulations.</p>
+                        <p class="text-sm text-neutral-400 mt-1" data-i18n="cert2.type">Mesh modeling for dynamic simulation</p>
+                        <p class="mt-3 text-neutral-300" data-i18n="cert2.desc">Training in mesh modeling for CFD and FEM simulations.</p>
                     </div>
                 </div>
 
                 <!-- Certification 3 -->
-                <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
+                <div class="group surface surface-hover overflow-hidden">
                     <img src="assets/Solidworks2025.webp" alt="SolidWorks Course" width="771" height="544" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Intermediate SolidWorks Course</h3>
-                        <p class="text-sm text-gray-400 mt-1" data-i18n="cert3.type">Modeling and simulation preparation</p>
-                        <p class="mt-3 text-gray-300" data-i18n="cert3.desc">Intermediate course for modeling and simulation in SolidWorks, provided by the University.</p>
+                        <p class="text-sm text-neutral-400 mt-1" data-i18n="cert3.type">Modeling and simulation preparation</p>
+                        <p class="mt-3 text-neutral-300" data-i18n="cert3.desc">Intermediate course for modeling and simulation in SolidWorks, provided by the University.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- EXPERIENCE -->
-        <section id="experience" class="max-w-5xl mx-auto px-6 py-12">
-            <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="exp.heading">Experience & Education</h2>
+        <section id="experience" class="max-w-6xl mx-auto px-6 py-12">
+            <h2 class="section-title" data-i18n="exp.heading">Experience & Education</h2>
             <div>
                 <!-- Entry 1 -->
                 <div class="md:flex md:gap-6">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
-                        <div class="hidden md:block w-0.5 flex-1 mt-1 bg-primary/30"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
+                        <div class="hidden md:block w-px flex-1 mt-2 bg-gradient-to-b from-primary/40 to-primary/10"></div>
                     </div>
                     <div class="mt-2 md:mt-0 md:pb-8">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp1.type">Education</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp1.type">Education</p>
                         <h3 class="text-lg font-semibold text-white">B.Sc. (Licenciatura) in Aerospace Engineering</h3>
-                        <p class="text-sm text-gray-400">Universidade do Minho — 09/2025 – Present</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp1.desc">Currently pursuing a degree in Aerospace Engineering.</p>
+                        <p class="text-sm text-neutral-400">Universidade do Minho — 09/2025 – Present</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp1.desc">Currently pursuing a degree in Aerospace Engineering.</p>
                     </div>
                 </div>
 
                 <!-- Entry 2 -->
                 <div class="md:flex md:gap-6 mt-6 md:mt-0">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
-                        <div class="hidden md:block w-0.5 flex-1 mt-1 bg-primary/30"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
+                        <div class="hidden md:block w-px flex-1 mt-2 bg-gradient-to-b from-primary/40 to-primary/10"></div>
                     </div>
                     <div class="mt-2 md:mt-0 md:pb-8">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp2.type">Internship</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp2.type">Internship</p>
                         <h3 class="text-lg font-semibold text-white">Administrative Intern</h3>
-                        <p class="text-sm text-gray-400">CREA-MG, Brazil — 05/2024 – 02/2025</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp2.desc">Supported government activities and procedural analysis. Assisted in document drafting, formatting, and data organization. Maintained internal spreadsheets and optimized workflows with MS PowerAutomate.</p>
+                        <p class="text-sm text-neutral-400">CREA-MG, Brazil — 05/2024 – 02/2025</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp2.desc">Supported government activities and procedural analysis. Assisted in document drafting, formatting, and data organization. Maintained internal spreadsheets and optimized workflows with MS PowerAutomate.</p>
                     </div>
                 </div>
 
                 <!-- Entry 3 -->
                 <div class="md:flex md:gap-6 mt-6 md:mt-0">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
-                        <div class="hidden md:block w-0.5 flex-1 mt-1 bg-primary/30"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
+                        <div class="hidden md:block w-px flex-1 mt-2 bg-gradient-to-b from-primary/40 to-primary/10"></div>
                     </div>
                     <div class="mt-2 md:mt-0 md:pb-8">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp3.type">Internship</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp3.type">Internship</p>
                         <h3 class="text-lg font-semibold text-white">Administrative Intern</h3>
-                        <p class="text-sm text-gray-400">Woodgrove Consultoria, Brazil — 04/2023 – 09/2023</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp3.desc">Conducted data analysis and generated management reports using Power BI. Coordinated travel bookings, visas, and insurance processes. Managed financial and corporate travel data.</p>
+                        <p class="text-sm text-neutral-400">Woodgrove Consultoria, Brazil — 04/2023 – 09/2023</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp3.desc">Conducted data analysis and generated management reports using Power BI. Coordinated travel bookings, visas, and insurance processes. Managed financial and corporate travel data.</p>
                     </div>
                 </div>
 
                 <!-- Entry 4 -->
                 <div class="md:flex md:gap-6 mt-6 md:mt-0">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
-                        <div class="hidden md:block w-0.5 flex-1 mt-1 bg-primary/30"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
+                        <div class="hidden md:block w-px flex-1 mt-2 bg-gradient-to-b from-primary/40 to-primary/10"></div>
                     </div>
                     <div class="mt-2 md:mt-0 md:pb-8">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp4.type">Education</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp4.type">Education</p>
                         <h3 class="text-lg font-semibold text-white">B.Sc. in Aeronautical Engineering</h3>
-                        <p class="text-sm text-gray-400">Pontifical Catholic University of Minas Gerais — 08/2022 – 06/2025</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp4.desc">Prior studies in Aeronautical Engineering, before transferring to Portugal.</p>
+                        <p class="text-sm text-neutral-400">Pontifical Catholic University of Minas Gerais — 08/2022 – 06/2025</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp4.desc">Prior studies in Aeronautical Engineering, before transferring to Portugal.</p>
                     </div>
                 </div>
 
                 <!-- Entry 5 -->
                 <div class="md:flex md:gap-6 mt-6 md:mt-0">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
-                        <div class="hidden md:block w-0.5 flex-1 mt-1 bg-primary/30"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
+                        <div class="hidden md:block w-px flex-1 mt-2 bg-gradient-to-b from-primary/40 to-primary/10"></div>
                     </div>
                     <div class="mt-2 md:mt-0 md:pb-8">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp5.type">Experience</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp5.type">Experience</p>
                         <h3 class="text-lg font-semibold text-white">High School Exchange Program (J-1 Program, USA)</h3>
-                        <p class="text-sm text-gray-400">Albuquerque, USA — 2021–2022</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp5.desc">Finished senior year in the USA, in a cultural exchange program, improving language skills and gaining international experience.</p>
+                        <p class="text-sm text-neutral-400">Albuquerque, USA — 2021–2022</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp5.desc">Finished senior year in the USA, in a cultural exchange program, improving language skills and gaining international experience.</p>
                     </div>
                 </div>
 
                 <!-- Entry 6 (last — no line below dot) -->
                 <div class="md:flex md:gap-6 mt-6 md:mt-0">
                     <div class="md:flex md:flex-col md:items-center md:w-10 md:flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-primary mt-1 flex-shrink-0"></div>
+                        <div class="w-3 h-3 rounded-full bg-primary mt-1.5 flex-shrink-0 ring-4 ring-primary/15"></div>
                     </div>
                     <div class="mt-2 md:mt-0">
-                        <p class="text-sm text-primary font-medium" data-i18n="exp6.type">Experience</p>
+                        <p class="text-xs uppercase tracking-wider text-primary font-semibold" data-i18n="exp6.type">Experience</p>
                         <h3 class="text-lg font-semibold text-white">Assistant, Family Tourism Business</h3>
-                        <p class="text-sm text-gray-400">Lta Viagens e Turismo, Brazil — 2018 – 2021</p>
-                        <p class="mt-2 text-gray-300" data-i18n="exp6.desc">Assisted in family business. Corporate and personal travel management, Emphasis on customer service with flight, hotel, and tour bookings. Produced promotional advertisements/publications and local travel guides.</p>
+                        <p class="text-sm text-neutral-400">Lta Viagens e Turismo, Brazil — 2018 – 2021</p>
+                        <p class="mt-2 text-neutral-300" data-i18n="exp6.desc">Assisted in family business. Corporate and personal travel management, Emphasis on customer service with flight, hotel, and tour bookings. Produced promotional advertisements/publications and local travel guides.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- CV -->
-        <section id="cv" class="max-w-3xl mx-auto px-6 py-12 text-center">
-            <div class="bg-[#0b1220]/60 border border-gray-800 rounded-lg p-8">
-                <a href="./assets/VL_CV 26Q1 (ENG).pdf" download data-i18n="cv.download" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-md shadow hover:-translate-y-1 transition duration-300 ease-in-out">Download CV</a>
-                <p class="mt-4 text-gray-300" data-i18n="cv.available">Available for internships & part-time collaborations.</p>
+        <section id="cv" class="max-w-6xl mx-auto px-6 py-12 text-center">
+            <div class="surface cv-card max-w-3xl mx-auto p-8 sm:p-10">
+                <a href="./assets/VL_CV 26Q1 (ENG).pdf" download data-i18n="cv.download" class="inline-flex items-center gap-2 bg-primary text-black font-semibold px-6 py-3 rounded-md shadow-lg shadow-primary/20 hover:bg-primary-light hover:-translate-y-1 transition duration-300 ease-in-out">Download CV</a>
+                <p class="mt-4 text-neutral-300" data-i18n="cv.available">Available for internships & part-time collaborations.</p>
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="max-w-5xl mx-auto px-6 py-12">
-            <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="contact.heading">Contact</h2>
+        <section id="contact" class="max-w-6xl mx-auto px-6 py-12">
+            <h2 class="section-title" data-i18n="contact.heading">Contact</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <a href="mailto:vitorladpt@gmail.com" class="group card-3d bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden p-6 transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <p class="text-sm text-gray-400" data-i18n="contact.email">Email</p>
-                    <p class="mt-2 text-white font-semibold">vitorladpt@gmail.com</p>
+                <a href="mailto:vitorladpt@gmail.com" class="group card-3d surface surface-hover flex items-center gap-4 p-5">
+                    <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                    <span class="min-w-0">
+                        <span class="block text-sm text-neutral-400" data-i18n="contact.email">Email</span>
+                        <span class="block mt-0.5 text-white font-semibold truncate group-hover:text-primary-light transition-colors">vitorladpt@gmail.com</span>
+                    </span>
                 </a>
-                <a href="https://www.linkedin.com/in/vitor-ladeira" target="_blank" rel="noreferrer" class="group card-3d bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden p-6 transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <p class="text-sm text-gray-400" data-i18n="contact.linkedin">LinkedIn</p>
-                    <p class="mt-2 text-white font-semibold">/in/vitor-ladeira</p>
+                <a href="https://www.linkedin.com/in/vitor-ladeira" target="_blank" rel="noreferrer" class="group card-3d surface surface-hover flex items-center gap-4 p-5">
+                    <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+                    <span class="min-w-0">
+                        <span class="block text-sm text-neutral-400" data-i18n="contact.linkedin">LinkedIn</span>
+                        <span class="block mt-0.5 text-white font-semibold truncate group-hover:text-primary-light transition-colors">/in/vitor-ladeira</span>
+                    </span>
                 </a>
-                <a href="https://github.com/v-ladeira" target="_blank" rel="noreferrer" class="group card-3d bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden p-6 transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <p class="text-sm text-gray-400" data-i18n="contact.github">GitHub</p>
-                    <p class="mt-2 text-white font-semibold">github.com/v-ladeira</p>
+                <a href="https://github.com/v-ladeira" target="_blank" rel="noreferrer" class="group card-3d surface surface-hover flex items-center gap-4 p-5">
+                    <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></span>
+                    <span class="min-w-0">
+                        <span class="block text-sm text-neutral-400" data-i18n="contact.github">GitHub</span>
+                        <span class="block mt-0.5 text-white font-semibold truncate group-hover:text-primary-light transition-colors">github.com/v-ladeira</span>
+                    </span>
                 </a>
             </div>
         </section>
 
         <!-- FOOTER -->
-        <footer class="border-t border-gray-800 mt-12 py-6">
-            <div class="max-w-5xl mx-auto px-6 text-center text-gray-400" data-i18n="footer.text">© 2026 Vitor Ladeira · Built with HTML & Tailwind</div>
+        <footer class="border-t border-neutral-800 mt-12 py-6">
+            <div class="max-w-6xl mx-auto px-6 text-center text-sm text-neutral-500" data-i18n="footer.text">© 2026 Vitor Ladeira · Built with HTML & Tailwind</div>
         </footer>
     </main>
 
@@ -601,15 +641,15 @@
                 particlesJS('particles-js', {
                     particles: {
                         number: { value: small ? 50 : 120, density: { enable: true, value_area: 600 } },
-                        color: { value: '#ff0000' },
+                        color: { value: '#FF5F1F' },
                         shape: { type: 'circle' },
                         opacity: { value: 0.5, random: true },
                         size: { value: 3, random: true },
                         line_linked: {
                             enable: true,
                             distance: 150,
-                            color: '#ff0000',
-                            opacity: 0.4,
+                            color: '#FF5F1F',
+                            opacity: 0.25,
                             width: 1
                         },
                         move: {
@@ -851,16 +891,14 @@
                 const sections  = subcats.map(sub => {
                     const subSkills = catSkills.filter(s => s.subcat === subMap[sub]);
                     if (!subSkills.length) return '';
-                    const pills = subSkills.map(sk => {
-                        const sz = (0.72 + sk.score * 0.022).toFixed(3);
-                        const op = (0.45 + sk.score * 0.055).toFixed(3);
-                        return `<span class="skill-pill" style="font-size:${sz}rem;opacity:${op};background:${cat.color}18;color:${cat.color};border-color:${cat.color}33">${sk.label}</span>`;
-                    }).join('');
+                    const pills = subSkills.map(sk =>
+                        `<span class="skill-pill${sk.score >= 8 ? ' is-strong' : ''}">${sk.label}</span>`
+                    ).join('');
                     return `<p class="skill-subcat-label">${sub}</p><div class="skill-pills">${pills}</div>`;
                 }).join('');
                 return `
-                    <div class="skill-card-accent" style="background:${cat.color}"></div>
-                    <h3 style="color:${cat.color}">${cat.label}</h3>
+                    <div class="skill-card-accent"></div>
+                    <h3>${cat.label}</h3>
                     <p class="skill-card-desc">${CAT_DESC[cat.id] || ''}</p>
                     ${sections}
                 `;
@@ -986,7 +1024,17 @@
                 else if (pos === 1) goTo(current + 1);
             });
 
+            // Fit the track to the tallest card (plus room for the stacked-depth offset on mobile)
+            function sizeTrack() {
+                const tallest = Math.max(...cards.map(c => c.offsetHeight));
+                track.style.height = (tallest + (window.innerWidth <= 768 ? 24 : 8)) + 'px';
+            }
+            let resizeTimer;
+            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(sizeTrack, 150); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTrack);
+
             updatePositions();
+            sizeTrack();
             resetTimer();
         }
 
@@ -1010,8 +1058,8 @@
             else navSections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) active = sec; });
             navLinks.forEach(l => {
                 const on = active && l.dataset.section === active.id;
-                l.style.color = on ? '#A30002' : (active ? '#9ca3af' : '');
-                l.style.textShadow = on ? '0 0 8px rgba(163, 0, 2, 0.6)' : 'none';
+                l.style.color = on ? '#FF8A50' : (active ? '#a3a3a3' : '');
+                l.style.textShadow = on ? '0 0 10px rgba(255, 95, 31, 0.45)' : 'none';
                 if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
             });
         }
