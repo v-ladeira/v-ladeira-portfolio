@@ -10,7 +10,9 @@
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.0/dist/vanilla-tilt.min.js"></script>
     <script>
-        tailwind.config = {
+        // Mark JS as available so the fade-in styles only apply when they can be undone
+        document.documentElement.classList.add('js');
+        if (typeof tailwind !== 'undefined') tailwind.config = {
             theme: {
                 extend: {
                     colors: { primary: '#A30002' },
@@ -24,11 +26,13 @@
         section {
             position: relative;
             overflow: hidden;
+        }
+        .js section {
             opacity: 0;
             transform: translateY(30px);
-            transition: all 0.6s ease;
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
-        section.visible {
+        .js section.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -157,7 +161,7 @@
         .carousel-btn:hover { border-color: #A30002; background: rgba(163, 0, 2, 0.1); }
         .carousel-dots { display: flex; gap: 8px; }
         .carousel-dot {
-            width: 7px; height: 7px; border-radius: 50%;
+            width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0;
             background: #1e293b; transition: background 0.3s, transform 0.3s; cursor: pointer;
         }
         .carousel-dot.active { background: #A30002; transform: scale(1.3); }
@@ -188,6 +192,21 @@
                 transform: translateX(172.6%);
                 opacity: 0; z-index: 8; pointer-events: none;
             }
+        }
+
+        /* Respect users who ask for less motion */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .js section { opacity: 1; transform: none; transition: none; }
+            .gradient-text { animation: none; }
+            .skill-card, .hover-media img, .hover-media video { transition: none; }
+            #particles-js { display: none; }
+        }
+
+        /* Visible keyboard focus */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #ff6b6b;
+            outline-offset: 2px;
         }
 
         /* Hide uninitialised cards (no data-pos yet) */
@@ -233,16 +252,16 @@
                 <a href="#cv" data-section="cv" data-i18n="nav.cv" class="nav-link hover:text-primary transition-colors duration-300">CV</a>
                 <a href="#contact" data-section="contact" data-i18n="nav.contact" class="nav-link hover:text-primary transition-colors duration-300">Contact</a>
                 <div class="relative" id="lang-switcher-desktop">
-                    <button id="lang-btn-desktop" class="flex items-center gap-1 text-gray-400 hover:text-primary transition-colors duration-300 text-sm font-medium border border-gray-700 rounded px-2 py-1 hover:border-primary">
+                    <button type="button" id="lang-btn-desktop" aria-haspopup="true" aria-expanded="false" aria-controls="lang-dropdown-desktop" aria-label="Change language" class="flex items-center gap-1 text-gray-400 hover:text-primary transition-colors duration-300 text-sm font-medium border border-gray-700 rounded px-2 py-1 hover:border-primary">
                         <span id="lang-label-desktop">EN</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                     </button>
                     <div id="lang-dropdown-desktop" class="hidden absolute right-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-md shadow-lg overflow-hidden z-50 min-w-[56px]">
-                        <button data-lang="en" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">EN</button>
-                        <button data-lang="pt" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">PT</button>
-                        <button data-lang="de" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">DE</button>
-                        <button data-lang="fr" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">FR</button>
-                        <button data-lang="es" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">ES</button>
+                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">EN</button>
+                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">PT</button>
+                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">DE</button>
+                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">FR</button>
+                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-primary transition-colors">ES</button>
                     </div>
                 </div>
             </div>
@@ -268,11 +287,11 @@
                 <a href="#contact" data-i18n="nav.contact" class="block py-2 px-3 rounded hover:bg-white/5">Contact</a>
                 <div class="border-t border-gray-800 pt-3 mt-1">
                     <div class="flex gap-2 flex-wrap">
-                        <button data-lang="en" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">EN</button>
-                        <button data-lang="pt" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">PT</button>
-                        <button data-lang="de" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">DE</button>
-                        <button data-lang="fr" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">FR</button>
-                        <button data-lang="es" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">ES</button>
+                        <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">EN</button>
+                        <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">PT</button>
+                        <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">DE</button>
+                        <button type="button" data-lang="fr" lang="fr" aria-label="Français" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">FR</button>
+                        <button type="button" data-lang="es" lang="es" aria-label="Español" class="lang-option px-3 py-1 text-sm rounded border border-gray-700 text-gray-300 hover:border-primary hover:text-primary transition-colors">ES</button>
                     </div>
                 </div>
             </div>
@@ -356,14 +375,14 @@
         <!-- SKILLS -->
         <section id="skills" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="text-2xl font-semibold mb-6 text-white" data-i18n="skills.heading">Skills</h2>
-            <div id="skill-carousel">
+            <div id="skill-carousel" role="region" aria-roledescription="carousel" aria-label="Skills by category" tabindex="0">
                 <div class="carousel-viewport">
                     <div class="carousel-track" id="carousel-track"></div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="carousel-btn" id="carousel-prev">&#8249;</button>
+                    <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous skill category">&#8249;</button>
                     <div class="carousel-dots" id="carousel-dots"></div>
-                    <button class="carousel-btn" id="carousel-next">&#8250;</button>
+                    <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next skill category">&#8250;</button>
                 </div>
             </div>
         </section>
@@ -545,9 +564,17 @@
         // ============ TYPED.JS EFFECT ============
         let typedInstance = null;
         function initTyped(lang) {
-            if (typedInstance) { typedInstance.destroy(); document.getElementById('typed').textContent = ''; }
+            const el = document.getElementById('typed');
+            if (typedInstance) { typedInstance.destroy(); typedInstance = null; }
+            el.textContent = '';
+            const strings = translations[lang]['typed.strings'];
+            // Static fallback when the CDN script failed to load or motion is reduced
+            if (typeof Typed === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                el.textContent = strings[0];
+                return;
+            }
             typedInstance = new Typed('#typed', {
-                strings: translations[lang]['typed.strings'],
+                strings,
                 typeSpeed: 60,
                 backSpeed: 40,
                 backDelay: 1500,
@@ -559,10 +586,11 @@
 
         // ============ PARTICLES.JS CONFIGURATION ============
         window.addEventListener('load', () => {
-            if (typeof particlesJS !== 'undefined') {
+            if (typeof particlesJS !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const small = window.innerWidth < 768;
                 particlesJS('particles-js', {
                     particles: {
-                        number: { value: 120, density: { enable: true, value_area: 600 } },
+                        number: { value: small ? 50 : 120, density: { enable: true, value_area: 600 } },
                         color: { value: '#ff0000' },
                         shape: { type: 'circle' },
                         opacity: { value: 0.5, random: true },
@@ -607,17 +635,19 @@
             rootMargin: '0px 0px -100px 0px'
         };
 
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('section').forEach(section => observer.observe(section));
+        } else {
+            document.querySelectorAll('section').forEach(section => section.classList.add('visible'));
+        }
 
         // ============ 3D CARD TILT EFFECT ============
         document.addEventListener('DOMContentLoaded', () => {
@@ -834,8 +864,8 @@
                 return card;
             });
 
-            dotsEl.innerHTML = CATS.map((_, i) =>
-                `<div class="carousel-dot${i === 0 ? ' active' : ''}"></div>`
+            dotsEl.innerHTML = CATS.map((cat, i) =>
+                `<button type="button" class="carousel-dot${i === 0 ? ' active' : ''}" aria-label="Show ${cat.label}"></button>`
             ).join('');
             const dots = Array.from(dotsEl.querySelectorAll('.carousel-dot'));
 
@@ -846,19 +876,39 @@
                     if (pos > 2)  pos -= total;
                     if (pos < -2) pos += total;
                     card.dataset.pos = pos;
+                    card.setAttribute('aria-hidden', String(pos !== 0));
                     card.style.transition = '';
                     card.style.transform  = '';
                     card.style.opacity    = '';
                 });
-                dots.forEach((d, i) => d.classList.toggle('active', i === current));
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === current);
+                    d.setAttribute('aria-current', String(i === current));
+                });
             }
 
-            // Auto-advance every 5 s; resets on any interaction
-            let autoTimer;
+            // Auto-advance every 5 s; resets on any interaction.
+            // Paused while hovered/focused, off-screen, or when the user prefers reduced motion.
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const carouselEl = document.getElementById('skill-carousel');
+            let autoTimer, hovered = false, onScreen = true;
             function resetTimer() {
                 clearInterval(autoTimer);
+                if (reduceMotion || hovered || !onScreen || document.hidden) return;
                 autoTimer = setInterval(() => goTo(current + 1), 5000);
             }
+            carouselEl.addEventListener('mouseenter', () => { hovered = true; resetTimer(); });
+            carouselEl.addEventListener('mouseleave', () => { hovered = false; resetTimer(); });
+            carouselEl.addEventListener('focusin',  () => { hovered = true; resetTimer(); });
+            carouselEl.addEventListener('focusout', () => { hovered = false; resetTimer(); });
+            document.addEventListener('visibilitychange', resetTimer);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; resetTimer(); }).observe(carouselEl);
+            }
+            carouselEl.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(current - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+            });
 
             function goTo(index) {
                 current = ((index % total) + total) % total;
@@ -934,27 +984,32 @@
 
 
         // ============ ACTIVE NAVBAR HIGHLIGHT ============
-        const navLinks = document.querySelectorAll('.nav-link');
-        const navObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                const id = entry.target.getAttribute('id');
-                const link = document.querySelector(`.nav-link[data-section="${id}"]`);
-                if (link) {
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(l => {
-                            l.style.color = '#9ca3af';
-                            l.style.textShadow = 'none';
-                        });
-                        link.style.color = '#A30002';
-                        link.style.textShadow = '0 0 8px rgba(163, 0, 2, 0.6)';
-                    }
-                }
+        // Picks the last section whose top has passed 40% of the viewport. Unlike a 50%
+        // visibility threshold, this also works for sections taller than the screen.
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const navSections = navLinks
+            .map(l => document.getElementById(l.dataset.section))
+            .filter(Boolean);
+        let navTicking = false;
+        function updateActiveNav() {
+            navTicking = false;
+            const line = window.innerHeight * 0.4;
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            let active = null;
+            if (atBottom) active = navSections[navSections.length - 1];
+            else navSections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) active = sec; });
+            navLinks.forEach(l => {
+                const on = active && l.dataset.section === active.id;
+                l.style.color = on ? '#A30002' : (active ? '#9ca3af' : '');
+                l.style.textShadow = on ? '0 0 8px rgba(163, 0, 2, 0.6)' : 'none';
+                if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
             });
-        }, { threshold: 0.5 });
-
-        document.querySelectorAll('section[id]').forEach(section => {
-            navObserver.observe(section);
-        });
+        }
+        window.addEventListener('scroll', () => {
+            if (!navTicking) { navTicking = true; requestAnimationFrame(updateActiveNav); }
+        }, { passive: true });
+        window.addEventListener('resize', updateActiveNav);
+        updateActiveNav();
 
         // ============ TRANSLATIONS ============
         const translations = {
@@ -1231,11 +1286,21 @@
         // Desktop dropdown toggle
         const desktopBtn = document.getElementById('lang-btn-desktop');
         const desktopDrop = document.getElementById('lang-dropdown-desktop');
+        function setDropOpen(open) {
+            if (!desktopDrop) return;
+            desktopDrop.classList.toggle('hidden', !open);
+            desktopBtn.setAttribute('aria-expanded', String(open));
+        }
         desktopBtn && desktopBtn.addEventListener('click', e => {
             e.stopPropagation();
-            desktopDrop.classList.toggle('hidden');
+            setDropOpen(desktopDrop.classList.contains('hidden'));
         });
-        document.addEventListener('click', () => desktopDrop && desktopDrop.classList.add('hidden'));
+        document.addEventListener('click', () => setDropOpen(false));
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (desktopDrop && !desktopDrop.classList.contains('hidden')) { setDropOpen(false); desktopBtn.focus(); }
+            if (!menu.classList.contains('hidden')) { setMenuOpen(false); btn.focus(); }
+        });
 
         // All lang-option buttons (desktop dropdown + mobile row)
         document.addEventListener('click', e => {
@@ -1243,7 +1308,7 @@
             if (!btn) return;
             const lang = btn.getAttribute('data-lang');
             setLanguage(lang);
-            desktopDrop && desktopDrop.classList.add('hidden');
+            setDropOpen(false);
         });
 
         // Init at EN on load
