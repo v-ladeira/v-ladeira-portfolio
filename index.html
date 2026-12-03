@@ -111,6 +111,12 @@
             z-index: 2;
         }
 
+        /* Project media: static poster, video fades in while playing */
+        .hover-media img { transition: opacity 0.5s ease, transform 0.5s ease; }
+        .hover-media video { opacity: 0; transition: opacity 0.5s ease; }
+        .hover-media.is-playing video { opacity: 1; }
+        .hover-media.is-playing img { opacity: 0; transform: scale(1.05); }
+
         /* 3D card hover effect enhancement */
         .card-3d {
             transform-style: preserve-3d;
@@ -317,9 +323,9 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Project 1 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <div class="relative w-full h-48 overflow-hidden" id="vitastiq-wrapper">
-                        <canvas id="vitastiq-canvas" class="absolute inset-0 w-full h-full" style="transition:opacity 0.35s;"></canvas>
-                        <img id="vitastiq-gif" src="assets/VitastiqSite.gif" alt="Portfolio Website" class="absolute inset-0 w-full h-full object-cover" style="opacity:0;transition:opacity 0.35s;">
+                    <div class="hover-media relative w-full h-48 overflow-hidden">
+                        <img src="assets/VitastiqSite.webp" alt="Vitastiq website preview" width="566" height="300" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                        <video data-src="assets/VitastiqSite.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Website Development</h3>
@@ -334,9 +340,9 @@
 
                 <!-- Project 2 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <div class="relative w-full h-48 overflow-hidden">
-                        <img src="assets/CessnaCATIA.png" alt="Cessna Aircraft CAD Model" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105">
-                        <img src="assets/CessnaCATIA.gif" alt="Cessna Aircraft CAD Model animated" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <div class="hover-media relative w-full h-48 overflow-hidden">
+                        <img src="assets/CessnaCATIA.webp" alt="Cessna aircraft CAD model in CATIA V6" width="1000" height="470" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                        <video data-src="assets/CessnaCATIA.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Cessna Aircraft CAD Model</h3>
@@ -347,9 +353,9 @@
 
                 <!-- Project 3 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <div class="relative w-full h-48 overflow-hidden">
-                        <img src="assets/FEM3dx.jpg" alt="FEM Structural Analysis" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 group-hover:opacity-0 group-hover:scale-105">
-                        <img src="assets/FEM_Topology.gif" alt="FEM Topology Optimization animated" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <div class="hover-media relative w-full h-48 overflow-hidden">
+                        <img src="assets/FEM3dx.webp" alt="FEM structural analysis stress plot" width="1000" height="562" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                        <video data-src="assets/FEM_Topology.mp4" muted loop playsinline preload="none" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover"></video>
                     </div>
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">FEM Structural Analysis</h3>
@@ -381,7 +387,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Certification 1 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <img src="assets/PBIGastosCensurado.png" alt="Power BI Training" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/PBIGastosCensurado.webp" alt="Power BI Training" width="1000" height="834" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">PBI Descobridor</h3>
                         <p class="text-sm text-gray-400 mt-1" data-i18n="cert1.type">Power BI Training</p>
@@ -391,7 +397,7 @@
 
                 <!-- Certification 2 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <img src="assets/ScreenshotANSA.png" alt="ANSA Training" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/ScreenshotANSA.webp" alt="ANSA Training" width="1000" height="670" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">ANSA Training</h3>
                         <p class="text-sm text-gray-400 mt-1" data-i18n="cert2.type">Mesh modeling for dynamic simulation</p>
@@ -401,7 +407,7 @@
 
                 <!-- Certification 3 -->
                 <div class="group bg-[#071025]/60 border border-gray-800 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:border-primary">
-                    <img src="assets/Solidworks2025.webp" alt="SolidWorks Course" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/Solidworks2025.webp" alt="SolidWorks Course" width="771" height="544" loading="lazy" decoding="async" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="p-5">
                         <h3 class="text-lg font-semibold text-white">Intermediate SolidWorks Course</h3>
                         <p class="text-sm text-gray-400 mt-1" data-i18n="cert3.type">Modeling and simulation preparation</p>
@@ -1290,44 +1296,39 @@
         // Init at EN on load
         document.addEventListener('DOMContentLoaded', () => setLanguage('en'));
 
-        // ============ VITASTIQ GIF — PAUSE WHEN NOT HOVERED ============
+        // ============ PROJECT MEDIA — PLAY ON HOVER (OR WHEN VISIBLE ON TOUCH) ============
+        // Videos load lazily (preload="none" + data-src), so they cost nothing until needed.
         document.addEventListener('DOMContentLoaded', () => {
-            const wrapper = document.getElementById('vitastiq-wrapper');
-            const canvas  = document.getElementById('vitastiq-canvas');
-            const gif     = document.getElementById('vitastiq-gif');
-            if (!wrapper || !canvas || !gif) return;
+            const canHover = window.matchMedia('(hover: hover)').matches;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            const ctx    = canvas.getContext('2d');
-            const gifSrc = gif.src;
+            document.querySelectorAll('.hover-media').forEach(wrapper => {
+                const video = wrapper.querySelector('video');
+                if (!video) return;
+                const card = wrapper.closest('.group') || wrapper;
 
-            function drawCover() {
-                const W = wrapper.offsetWidth;
-                const H = wrapper.offsetHeight;
-                canvas.width  = W;
-                canvas.height = H;
-                const iR = gif.naturalWidth / gif.naturalHeight;
-                const cR = W / H;
-                let dW, dH, x, y;
-                if (iR > cR) { dH = H; dW = dH * iR; x = (W - dW) / 2; y = 0; }
-                else         { dW = W; dH = dW / iR; x = 0; y = (H - dH) / 2; }
-                ctx.drawImage(gif, x, y, dW, dH);
-                // Stop the GIF after capturing the first frame
-                gif.src = '';
-            }
+                video.addEventListener('playing', () => wrapper.classList.add('is-playing'));
 
-            if (gif.complete && gif.naturalWidth) drawCover();
-            else gif.addEventListener('load', drawCover, { once: true });
+                const play = () => {
+                    if (!video.src) video.src = video.dataset.src;
+                    const p = video.play();
+                    if (p && p.catch) p.catch(() => {});
+                };
+                const stop = () => {
+                    wrapper.classList.remove('is-playing');
+                    video.pause();
+                    // Rewind after the fade-out so the next play starts from frame 1
+                    setTimeout(() => { if (video.paused) video.currentTime = 0; }, 500);
+                };
 
-            wrapper.addEventListener('mouseenter', () => {
-                gif.src = gifSrc;
-                gif.style.opacity = '1';
-                canvas.style.opacity = '0';
-            });
-            wrapper.addEventListener('mouseleave', () => {
-                gif.style.opacity = '0';
-                canvas.style.opacity = '1';
-                // Clear src after fade-out so GIF resets to frame 1 next hover
-                setTimeout(() => { if (!wrapper.matches(':hover')) gif.src = ''; }, 370);
+                if (canHover) {
+                    card.addEventListener('mouseenter', play);
+                    card.addEventListener('mouseleave', stop);
+                } else if (!reduceMotion && 'IntersectionObserver' in window) {
+                    new IntersectionObserver(entries => {
+                        entries.forEach(e => e.isIntersecting ? play() : stop());
+                    }, { threshold: 0.6 }).observe(wrapper);
+                }
             });
         });
 
