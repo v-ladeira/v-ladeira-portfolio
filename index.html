@@ -246,23 +246,8 @@
             transition: transform 0.5s ease;
         }
         .g-item:hover img { transform: scale(1.04); }
-        .g-caption {
-            position: absolute; inset: auto 0 0 0; padding: 28px 14px 12px;
-            background: linear-gradient(transparent, rgba(20, 20, 19, 0.92));
-            display: flex; flex-direction: column; gap: 2px;
-        }
-        .g-caption strong { color: #fafafa; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
-        .g-caption span { color: #FFB088; font-size: 0.75rem; }
-        .g-caption span:empty { display: none; }
-        @media (hover: hover) and (pointer: fine) {
-            .g-caption { opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
-            .g-item:hover .g-caption, .g-item:focus-visible .g-caption { opacity: 1; transform: none; }
-        }
         @media (max-width: 768px) {
             .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 140px; gap: 8px; }
-            .g-caption { padding: 22px 10px 8px; }
-            .g-caption strong { font-size: 0.78rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-            .g-caption span { font-size: 0.7rem; }
         }
 
         .lightbox {
@@ -1311,6 +1296,10 @@
                 'gallery.intro': 'Moments from my engineering journey, from Brazil to Portugal.',
                 'gallery.more': 'Show all photos',
                 'gallery.less': 'Show fewer',
+                'gallery.viewer': 'Photo viewer',
+                'gallery.close': 'Close',
+                'gallery.prev': 'Previous photo',
+                'gallery.next': 'Next photo',
                 'footer.text': '© 2026 Vitor Ladeira · Built with HTML & Tailwind',
                 'typed.strings': ['Aerospace Engineer (WIP)', 'Web Developer', 'CAD Designer', 'Data Analyst', 'Problem Solver'],
             },
@@ -1365,6 +1354,10 @@
                 'gallery.intro': 'Momentos do meu percurso na engenharia, do Brasil a Portugal.',
                 'gallery.more': 'Ver todas as fotos',
                 'gallery.less': 'Ver menos',
+                'gallery.viewer': 'Visualizador de fotos',
+                'gallery.close': 'Fechar',
+                'gallery.prev': 'Foto anterior',
+                'gallery.next': 'Foto seguinte',
                 'footer.text': '© 2026 Vitor Ladeira · Desenvolvido com HTML & Tailwind',
                 'typed.strings': ['Engenheiro Aeroespacial (WIP)', 'Desenvolvedor Web', 'Designer CAD', 'Analista de Dados', 'Resolução de Problemas'],
             },
@@ -1419,6 +1412,10 @@
                 'gallery.intro': 'Momente aus meinem Ingenieurweg, von Brasilien nach Portugal.',
                 'gallery.more': 'Alle Fotos anzeigen',
                 'gallery.less': 'Weniger anzeigen',
+                'gallery.viewer': 'Fotoansicht',
+                'gallery.close': 'Schließen',
+                'gallery.prev': 'Vorheriges Foto',
+                'gallery.next': 'Nächstes Foto',
                 'footer.text': '© 2026 Vitor Ladeira · Erstellt mit HTML & Tailwind',
                 'typed.strings': ['Luft- und Raumfahrtingenieur (WIP)', 'Webentwickler', 'CAD-Designer', 'Datenanalyst', 'Problemlöser'],
             },
@@ -1473,6 +1470,10 @@
                 'gallery.intro': 'Moments de mon parcours d\'ingénieur, du Brésil au Portugal.',
                 'gallery.more': 'Voir toutes les photos',
                 'gallery.less': 'Voir moins',
+                'gallery.viewer': 'Visionneuse de photos',
+                'gallery.close': 'Fermer',
+                'gallery.prev': 'Photo précédente',
+                'gallery.next': 'Photo suivante',
                 'footer.text': '© 2026 Vitor Ladeira · Développé avec HTML & Tailwind',
                 'typed.strings': ['Ingénieur Aérospatial (WIP)', 'Développeur Web', 'Designer CAO', 'Analyste de données', 'Résolution de problèmes'],
             },
@@ -1527,6 +1528,10 @@
                 'gallery.intro': 'Momentos de mi trayectoria en ingeniería, de Brasil a Portugal.',
                 'gallery.more': 'Ver todas las fotos',
                 'gallery.less': 'Ver menos',
+                'gallery.viewer': 'Visor de fotos',
+                'gallery.close': 'Cerrar',
+                'gallery.prev': 'Foto anterior',
+                'gallery.next': 'Foto siguiente',
                 'footer.text': '© 2026 Vitor Ladeira · Desarrollado con HTML & Tailwind',
                 'typed.strings': ['Ingeniero Aeroespacial (WIP)', 'Desarrollador Web', 'Diseñador CAD', 'Analista de datos', 'Resolución de problemas'],
             },
@@ -1616,12 +1621,7 @@
                 b.setAttribute('aria-label', capText(item) + (item.tag ? ', ' + item.tag : ''));
                 const img = document.createElement('img');
                 img.src = item.src; img.alt = capText(item); img.loading = 'lazy'; img.decoding = 'async';
-                const cap = document.createElement('span');
-                cap.className = 'g-caption';
-                const t = document.createElement('strong'); t.textContent = capText(item);
-                const d = document.createElement('span'); d.textContent = item.tag || '';
-                cap.append(t, d);
-                b.append(img, cap);
+                b.append(img);
                 b.addEventListener('click', () => openLightbox(i));
                 return b;
             }));
@@ -1636,6 +1636,11 @@
             const t = translations[galleryLang] || translations.en;
             btn.textContent = open ? t['gallery.less'] : t['gallery.more'] + ' (' + GALLERY.length + ')';
             btn.setAttribute('aria-expanded', open);
+            // Lightbox controls follow the selected language too
+            document.getElementById('lightbox')?.setAttribute('aria-label', t['gallery.viewer']);
+            document.getElementById('lb-close')?.setAttribute('aria-label', t['gallery.close']);
+            document.getElementById('lb-prev')?.setAttribute('aria-label', t['gallery.prev']);
+            document.getElementById('lb-next')?.setAttribute('aria-label', t['gallery.next']);
         }
         document.getElementById('gallery-more')?.addEventListener('click', () => {
             const grid = document.getElementById('gallery-grid');
