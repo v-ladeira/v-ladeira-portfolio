@@ -6,7 +6,7 @@
     <title>Vitor Ladeira | Aerospace Engineering Student</title>
     <meta name="description" content="Portfolio of Vitor Ladeira, Aerospace Engineering student at Universidade do Minho: CAD modeling (CATIA, SolidWorks), FEM simulation, data analysis and web development.">
     <meta name="author" content="Vitor Ladeira">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#1f1f1e">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vitor Ladeira | Aerospace Engineering Student">
     <meta property="og:description" content="CAD modeling, FEM simulation, data analysis and web development projects.">
@@ -47,13 +47,21 @@
             transform: translateY(0);
         }
 
-        /* Overall dark background with dotted pattern */
+        /* Theme surfaces: warm dark grey, like Claude's dark UI */
+        :root {
+            --bg: #1f1f1e;
+            --surface: #2a2a28;
+            --surface-2: #262624;
+            --line: #3a3a37;
+        }
+
+        /* Overall dark grey background with dotted pattern */
         body {
-            background-color: #000000;
+            background-color: var(--bg);
             background-image:
                 url('assets/dots-pattern.webp'),
-                radial-gradient(circle at 50% 12%, rgba(255, 95, 31, 0.10), transparent 22%),
-                radial-gradient(circle at 85% 95%, rgba(255, 95, 31, 0.07), transparent 35%);
+                radial-gradient(circle at 50% 12%, rgba(255, 95, 31, 0.05), transparent 22%),
+                radial-gradient(circle at 85% 95%, rgba(255, 95, 31, 0.035), transparent 35%);
             background-position: 50% 100%, 50% 18%, 80% 92%;
             background-repeat: repeat, no-repeat, no-repeat;
             background-size: 30px, 160% 160%, 180% 180%;
@@ -109,8 +117,8 @@
 
         /* Card surface: neutral, slightly translucent (replaces navy cards) */
         .surface {
-            background: linear-gradient(180deg, rgba(28, 28, 28, 0.72), rgba(16, 16, 16, 0.72));
-            border: 1px solid #262626;
+            background: linear-gradient(180deg, var(--surface), var(--surface-2));
+            border: 1px solid var(--line);
             border-radius: 0.75rem;
         }
         .surface-hover {
@@ -135,7 +143,7 @@
         .cv-card {
             background:
                 radial-gradient(ellipse 80% 120% at 50% 0%, rgba(255, 95, 31, 0.12), transparent 70%),
-                linear-gradient(180deg, rgba(28, 28, 28, 0.72), rgba(16, 16, 16, 0.72));
+                linear-gradient(180deg, var(--surface), var(--surface-2));
         }
 
         /* Project media: static poster, video fades in while playing */
@@ -143,6 +151,76 @@
         .hover-media video { opacity: 0; transition: opacity 0.5s ease; }
         .hover-media.is-playing video { opacity: 1; }
         .hover-media.is-playing img { opacity: 0; transform: scale(1.05); }
+
+        /* ── Gallery: mosaic grid + lightbox ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 180px;
+            grid-auto-flow: dense;
+            gap: 12px;
+        }
+        .g-item {
+            position: relative; overflow: hidden; border-radius: 0.75rem;
+            border: 1px solid var(--line); background: var(--surface);
+            padding: 0; cursor: zoom-in; text-align: left;
+        }
+        .g-item.g-big  { grid-column: span 2; grid-row: span 2; }
+        .g-item.g-tall { grid-row: span 2; }
+        .g-item.g-wide { grid-column: span 2; }
+        .g-item img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+        .g-item:hover img { transform: scale(1.04); }
+        .g-caption {
+            position: absolute; inset: auto 0 0 0; padding: 28px 14px 12px;
+            background: linear-gradient(transparent, rgba(20, 20, 19, 0.92));
+            display: flex; flex-direction: column; gap: 2px;
+        }
+        .g-caption strong { color: #fafafa; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+        .g-caption span { color: #FFB088; font-size: 0.75rem; }
+        @media (hover: hover) and (pointer: fine) {
+            .g-caption { opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+            .g-item:hover .g-caption, .g-item:focus-visible .g-caption { opacity: 1; transform: none; }
+        }
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 140px; gap: 8px; }
+            .g-caption { padding: 22px 10px 8px; }
+            .g-caption strong { font-size: 0.78rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            .g-caption span { font-size: 0.7rem; }
+        }
+
+        .lightbox {
+            border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh;
+            width: 100vw; height: 100vh; color: #e5e5e5;
+        }
+        .lightbox::backdrop { background: rgba(15, 15, 14, 0.92); backdrop-filter: blur(4px); }
+        .lightbox-inner {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            padding: 64px 72px; box-sizing: border-box;
+        }
+        .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; max-height: 100%; }
+        .lightbox img { max-width: 100%; max-height: calc(100vh - 180px); border-radius: 0.5rem; object-fit: contain; }
+        .lightbox figcaption { text-align: center; }
+        .lightbox figcaption strong { display: block; color: #fafafa; font-weight: 600; }
+        .lightbox figcaption span { color: #FFB088; font-size: 0.85rem; }
+        .lb-btn {
+            position: absolute; width: 44px; height: 44px; border-radius: 50%;
+            border: 1px solid var(--line); background: var(--surface); color: #e5e5e5;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .lb-btn:hover { border-color: #FF5F1F; color: #FF8A50; }
+        .lb-close { top: 16px; right: 16px; }
+        .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+        .lb-count { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: #a3a3a3; }
+        @media (max-width: 768px) {
+            .lightbox-inner { padding: 64px 12px 72px; }
+            .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
+            .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); }
+        }
 
         /* 3D card hover effect enhancement */
         .card-3d {
@@ -158,8 +236,8 @@
             position: absolute;
             top: 0;
             left: 50%;
-            background: linear-gradient(180deg, #1a1a1a, #121212);
-            border: 1px solid #262626;
+            background: linear-gradient(180deg, var(--surface), var(--surface-2));
+            border: 1px solid var(--line);
             border-radius: 0.75rem;
             padding: 1.5rem;
             overflow-y: auto;
@@ -170,7 +248,7 @@
             box-sizing: border-box;
         }
         .skill-card::-webkit-scrollbar { width: 3px; }
-        .skill-card::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        .skill-card::-webkit-scrollbar-thumb { background: #4a4a46; border-radius: 3px; }
         .skill-card-accent { height: 3px; width: 2.5rem; border-radius: 2px; margin-bottom: 1rem; background: #FF5F1F; }
         .skill-card h3 { font-size: 1.15rem; font-weight: 700; color: #fafafa; margin-bottom: 0.25rem; }
         .skill-card-desc { font-size: 0.8rem; color: #737373; margin-bottom: 1rem; }
@@ -182,11 +260,7 @@
         .skill-pill {
             border-radius: 9999px; padding: 3px 10px; font-size: 0.8rem;
             font-weight: 500; line-height: 1.4;
-            color: #a3a3a3; background: rgba(255, 255, 255, 0.04); border: 1px solid #2e2e2e;
-        }
-        /* Strongest skills (score >= 8) get the accent */
-        .skill-pill.is-strong {
-            color: #FFB088; background: rgba(255, 95, 31, 0.10); border-color: rgba(255, 95, 31, 0.35);
+            color: #FFB088; background: rgba(255, 95, 31, 0.10); border: 1px solid rgba(255, 95, 31, 0.35);
         }
         .carousel-controls {
             display: flex; align-items: center; justify-content: center;
@@ -194,7 +268,7 @@
         }
         .carousel-btn {
             width: 36px; height: 36px; border-radius: 50%;
-            border: 1px solid #2e2e2e; background: rgba(23, 23, 23, 0.8);
+            border: 1px solid var(--line); background: var(--surface);
             color: #e5e5e5; font-size: 1.4rem; line-height: 1;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: border-color 0.2s, background 0.2s;
@@ -203,7 +277,7 @@
         .carousel-dots { display: flex; gap: 8px; }
         .carousel-dot {
             width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0;
-            background: #333; transition: background 0.3s, width 0.3s; cursor: pointer;
+            background: #4a4a46; transition: background 0.3s, width 0.3s; cursor: pointer;
         }
         .carousel-dot.active { background: #FF5F1F; width: 20px; border-radius: 4px; }
 
@@ -277,9 +351,9 @@
         }
     </style>
 </head>
-<body class="bg-black text-neutral-100 font-sans antialiased">
+<body class="text-neutral-100 font-sans antialiased">
     <!-- NAVBAR -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-md border-b border-neutral-800">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#1f1f1e]/80 backdrop-blur-md border-b border-[#3a3a37]">
         <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#home" class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-black font-bold">VL</div>
@@ -290,6 +364,7 @@
                 <a href="#projects" data-section="projects" data-i18n="nav.projects" class="nav-link hover:text-primary transition-colors duration-300">Projects</a>
                 <a href="#skills" data-section="skills" data-i18n="nav.skills" class="nav-link hover:text-primary transition-colors duration-300">Skills</a>
                 <a href="#experience" data-section="experience" data-i18n="nav.experience" class="nav-link hover:text-primary transition-colors duration-300">Experience</a>
+                <a href="#gallery" data-section="gallery" data-i18n="nav.gallery" class="nav-link hover:text-primary transition-colors duration-300">Gallery</a>
                 <a href="#cv" data-section="cv" data-i18n="nav.cv" class="nav-link hover:text-primary transition-colors duration-300">CV</a>
                 <a href="#contact" data-section="contact" data-i18n="nav.contact" class="nav-link hover:text-primary transition-colors duration-300">Contact</a>
                 <div class="relative" id="lang-switcher-desktop">
@@ -297,7 +372,7 @@
                         <span id="lang-label-desktop">EN</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                     </button>
-                    <div id="lang-dropdown-desktop" class="hidden absolute right-0 top-full mt-1 bg-neutral-900 border border-neutral-700 rounded-md shadow-lg overflow-hidden z-50 min-w-[56px]">
+                    <div id="lang-dropdown-desktop" class="hidden absolute right-0 top-full mt-1 bg-[#2a2a28] border border-[#3a3a37] rounded-md shadow-lg overflow-hidden z-50 min-w-[56px]">
                         <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">EN</button>
                         <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">PT</button>
                         <button type="button" data-lang="de" lang="de" aria-label="Deutsch" class="lang-option block w-full text-left px-3 py-1.5 text-sm text-neutral-300 hover:bg-white/10 hover:text-primary transition-colors">DE</button>
@@ -324,9 +399,10 @@
                 <a href="#projects" data-i18n="nav.projects" class="block py-2 px-3 rounded hover:bg-white/5">Projects</a>
                 <a href="#skills" data-i18n="nav.skills" class="block py-2 px-3 rounded hover:bg-white/5">Skills</a>
                 <a href="#experience" data-i18n="nav.experience" class="block py-2 px-3 rounded hover:bg-white/5">Experience</a>
+                <a href="#gallery" data-i18n="nav.gallery" class="block py-2 px-3 rounded hover:bg-white/5">Gallery</a>
                 <a href="#cv" data-i18n="nav.cv" class="block py-2 px-3 rounded hover:bg-white/5">CV</a>
                 <a href="#contact" data-i18n="nav.contact" class="block py-2 px-3 rounded hover:bg-white/5">Contact</a>
-                <div class="border-t border-neutral-800 pt-3 mt-1">
+                <div class="border-t border-[#3a3a37] pt-3 mt-1">
                     <div class="flex gap-2 flex-wrap">
                         <button type="button" data-lang="en" lang="en" aria-label="English" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">EN</button>
                         <button type="button" data-lang="pt" lang="pt" aria-label="Português" class="lang-option px-3 py-1 text-sm rounded border border-neutral-700 text-neutral-300 hover:border-primary hover:text-primary transition-colors">PT</button>
@@ -553,6 +629,32 @@
             </div>
         </section>
 
+        <!-- GALLERY -->
+        <section id="gallery" class="max-w-6xl mx-auto px-6 py-12">
+            <h2 class="section-title" data-i18n="gallery.heading">Gallery</h2>
+            <p class="-mt-3 mb-6 text-neutral-400" data-i18n="gallery.intro">Moments from my engineering journey, from Brazil to Portugal.</p>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </section>
+
+        <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+            <div class="lightbox-inner">
+                <span class="lb-count" id="lb-count"></span>
+                <figure>
+                    <img id="lb-img" src="" alt="">
+                    <figcaption><strong id="lb-title"></strong><span id="lb-date"></span></figcaption>
+                </figure>
+                <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+                <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+            </div>
+        </dialog>
+
         <!-- CV -->
         <section id="cv" class="max-w-6xl mx-auto px-6 py-12 text-center">
             <div class="surface cv-card max-w-3xl mx-auto p-8 sm:p-10">
@@ -590,7 +692,7 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="border-t border-neutral-800 mt-12 py-6">
+        <footer class="border-t border-[#3a3a37] mt-12 py-6">
             <div class="max-w-6xl mx-auto px-6 text-center text-sm text-neutral-500" data-i18n="footer.text">© 2026 Vitor Ladeira · Built with HTML & Tailwind</div>
         </footer>
     </main>
@@ -892,7 +994,7 @@
                     const subSkills = catSkills.filter(s => s.subcat === subMap[sub]);
                     if (!subSkills.length) return '';
                     const pills = subSkills.map(sk =>
-                        `<span class="skill-pill${sk.score >= 8 ? ' is-strong' : ''}">${sk.label}</span>`
+                        `<span class="skill-pill">${sk.label}</span>`
                     ).join('');
                     return `<p class="skill-subcat-label">${sub}</p><div class="skill-pills">${pills}</div>`;
                 }).join('');
@@ -1117,6 +1219,9 @@
                 'contact.email': 'Email',
                 'contact.linkedin': 'LinkedIn',
                 'contact.github': 'GitHub',
+                'nav.gallery': 'Gallery',
+                'gallery.heading': 'Gallery',
+                'gallery.intro': 'Moments from my engineering journey, from Brazil to Portugal.',
                 'footer.text': '© 2026 Vitor Ladeira · Built with HTML & Tailwind',
                 'typed.strings': ['Aerospace Engineer (WIP)', 'Web Developer', 'CAD Designer', 'Data Analyst', 'Problem Solver'],
             },
@@ -1166,6 +1271,9 @@
                 'contact.email': 'E-mail',
                 'contact.linkedin': 'LinkedIn',
                 'contact.github': 'GitHub',
+                'nav.gallery': 'Galeria',
+                'gallery.heading': 'Galeria',
+                'gallery.intro': 'Momentos do meu percurso na engenharia, do Brasil a Portugal.',
                 'footer.text': '© 2026 Vitor Ladeira · Desenvolvido com HTML & Tailwind',
                 'typed.strings': ['Engenheiro Aeroespacial (WIP)', 'Desenvolvedor Web', 'Designer CAD', 'Analista de Dados', 'Resolução de Problemas'],
             },
@@ -1215,6 +1323,9 @@
                 'contact.email': 'E-Mail',
                 'contact.linkedin': 'LinkedIn',
                 'contact.github': 'GitHub',
+                'nav.gallery': 'Galerie',
+                'gallery.heading': 'Galerie',
+                'gallery.intro': 'Momente aus meinem Ingenieurweg, von Brasilien nach Portugal.',
                 'footer.text': '© 2026 Vitor Ladeira · Erstellt mit HTML & Tailwind',
                 'typed.strings': ['Luft- und Raumfahrtingenieur (WIP)', 'Webentwickler', 'CAD-Designer', 'Datenanalyst', 'Problemlöser'],
             },
@@ -1264,6 +1375,9 @@
                 'contact.email': 'E-mail',
                 'contact.linkedin': 'LinkedIn',
                 'contact.github': 'GitHub',
+                'nav.gallery': 'Galerie',
+                'gallery.heading': 'Galerie',
+                'gallery.intro': 'Moments de mon parcours d\'ingénieur, du Brésil au Portugal.',
                 'footer.text': '© 2026 Vitor Ladeira · Développé avec HTML & Tailwind',
                 'typed.strings': ['Ingénieur Aérospatial (WIP)', 'Développeur Web', 'Designer CAO', 'Analyste de données', 'Résolution de problèmes'],
             },
@@ -1313,6 +1427,9 @@
                 'contact.email': 'Correo',
                 'contact.linkedin': 'LinkedIn',
                 'contact.github': 'GitHub',
+                'nav.gallery': 'Galería',
+                'gallery.heading': 'Galería',
+                'gallery.intro': 'Momentos de mi trayectoria en ingeniería, de Brasil a Portugal.',
                 'footer.text': '© 2026 Vitor Ladeira · Desarrollado con HTML & Tailwind',
                 'typed.strings': ['Ingeniero Aeroespacial (WIP)', 'Desarrollador Web', 'Diseñador CAD', 'Analista de datos', 'Resolución de problemas'],
             },
@@ -1339,7 +1456,87 @@
                 btn.classList.toggle('border-primary', active);
             });
             initTyped(lang);
+            renderGallery(lang);
             try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+
+        // ============ GALLERY ============
+        // To add a photo: drop the file in assets/gallery/ and add one line here.
+        // size: 'big' (2x2), 'tall' (1x2), 'wide' (2x1) or omit for a normal tile.
+        // caption: a string, or one text per language (falls back to English).
+        const GALLERY = [
+            { src: 'assets/gallery/photo-01.webp', size: 'big',  date: '06/2026',
+              caption: { en: 'Rocket launch day', pt: 'Dia de lançamento do rocket', de: 'Tag des Raketenstarts', fr: 'Jour du lancement de la fusée', es: 'Día del lanzamiento del cohete' } },
+            { src: 'assets/gallery/photo-02.webp', size: 'tall', date: '12/2026',
+              caption: { en: 'Ball-collecting robot in the arena', pt: 'Robô recolhedor de bolas na arena', de: 'Ballsammelroboter in der Arena', fr: 'Robot ramasseur de balles dans l\'arène', es: 'Robot recolector de pelotas en la arena' } },
+            { src: 'assets/gallery/photo-03.webp', date: '2022',
+              caption: { en: 'Cessna model build — PUC Minas', pt: 'Montagem do Cessna — PUC Minas', de: 'Bau des Cessna-Modells — PUC Minas', fr: 'Construction du Cessna — PUC Minas', es: 'Montaje del Cessna — PUC Minas' } },
+            { src: 'assets/gallery/photo-04.webp', date: '09/2025',
+              caption: { en: 'First semester at UMinho', pt: 'Primeiro semestre na UMinho', de: 'Erstes Semester an der UMinho', fr: 'Premier semestre à l\'UMinho', es: 'Primer semestre en la UMinho' } },
+            { src: 'assets/gallery/photo-05.webp', size: 'wide', date: '2021–2022',
+              caption: { en: 'Exchange year in Albuquerque, USA', pt: 'Intercâmbio em Albuquerque, EUA', de: 'Austauschjahr in Albuquerque, USA', fr: 'Année d\'échange à Albuquerque, États-Unis', es: 'Intercambio en Albuquerque, EE. UU.' } },
+            { src: 'assets/gallery/photo-06.webp', date: '2026',
+              caption: { en: 'Rocket team assembling the airframe', pt: 'Equipa a montar a estrutura do rocket', de: 'Raketenteam beim Zusammenbau', fr: 'L\'équipe assemble la fusée', es: 'El equipo montando el cohete' } },
+            { src: 'assets/gallery/photo-07.webp', date: '2026',
+              caption: { en: 'Campus life in Guimarães', pt: 'Vida no campus em Guimarães', de: 'Campusleben in Guimarães', fr: 'Vie sur le campus à Guimarães', es: 'Vida en el campus en Guimarães' } },
+        ];
+        let galleryLang = 'en';
+        const capText = (item) => typeof item.caption === 'string' ? item.caption : (item.caption[galleryLang] || item.caption.en);
+
+        function renderGallery(lang) {
+            galleryLang = lang;
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            grid.replaceChildren(...GALLERY.map((item, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'g-item' + (item.size ? ' g-' + item.size : '');
+                b.setAttribute('aria-label', capText(item) + (item.date ? ', ' + item.date : ''));
+                const img = document.createElement('img');
+                img.src = item.src; img.alt = capText(item); img.loading = 'lazy'; img.decoding = 'async';
+                const cap = document.createElement('span');
+                cap.className = 'g-caption';
+                const t = document.createElement('strong'); t.textContent = capText(item);
+                const d = document.createElement('span'); d.textContent = item.date || '';
+                cap.append(t, d);
+                b.append(img, cap);
+                b.addEventListener('click', () => openLightbox(i));
+                return b;
+            }));
+        }
+
+        const lb = document.getElementById('lightbox');
+        let lbIndex = 0;
+        function showLightbox(i) {
+            lbIndex = (i + GALLERY.length) % GALLERY.length;
+            const item = GALLERY[lbIndex];
+            const img = document.getElementById('lb-img');
+            img.src = item.src; img.alt = capText(item);
+            document.getElementById('lb-title').textContent = capText(item);
+            document.getElementById('lb-date').textContent = item.date || '';
+            document.getElementById('lb-count').textContent = (lbIndex + 1) + ' / ' + GALLERY.length;
+        }
+        function openLightbox(i) {
+            showLightbox(i);
+            if (lb && typeof lb.showModal === 'function') lb.showModal();
+        }
+        if (lb) {
+            document.getElementById('lb-close').addEventListener('click', () => lb.close());
+            document.getElementById('lb-prev').addEventListener('click', () => showLightbox(lbIndex - 1));
+            document.getElementById('lb-next').addEventListener('click', () => showLightbox(lbIndex + 1));
+            // Click on the dark backdrop (outside the photo and buttons) closes
+            lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lightbox-inner')) lb.close(); });
+            lb.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft')  showLightbox(lbIndex - 1);
+                if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+            });
+            let tx = null;
+            lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+            lb.addEventListener('touchend', e => {
+                if (tx === null) return;
+                const dx = e.changedTouches[0].clientX - tx; tx = null;
+                if (Math.abs(dx) > 50) showLightbox(lbIndex + (dx < 0 ? 1 : -1));
+            });
         }
 
         // Saved choice first, then the browser's preferred language, then English
