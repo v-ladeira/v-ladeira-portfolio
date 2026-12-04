@@ -55,18 +55,84 @@
             --line: #3a3a37;
         }
 
-        /* Overall dark grey background with dotted pattern */
+        /* Base: plain dark grey, with a soft glow behind the hero only */
         body {
             background-color: var(--bg);
-            background-image:
-                url('assets/dots-pattern.webp'),
-                radial-gradient(circle at 50% 12%, rgba(255, 95, 31, 0.05), transparent 22%),
-                radial-gradient(circle at 85% 95%, rgba(255, 95, 31, 0.035), transparent 35%);
-            background-position: 50% 100%, 50% 18%, 80% 92%;
-            background-repeat: repeat, no-repeat, no-repeat;
-            background-size: 30px, 160% 160%, 180% 180%;
+            background-image: radial-gradient(900px 520px at 50% 120px, rgba(255, 95, 31, 0.07), transparent 70%);
+            background-repeat: no-repeat;
             color: #e5e5e5;
             overflow-x: hidden;
+        }
+
+        /* ── Section bands: full-width backdrops that vary down the page ── */
+        .band { position: relative; isolation: isolate; overflow: hidden; }
+        .band::before, .band::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+
+        /* Raised: lighter strip with hairline edges and slowly drifting glows */
+        .band-raised {
+            background: #242422;
+            border-top: 1px solid; border-bottom: 1px solid;
+            border-image: linear-gradient(90deg, transparent, #3a3a37 20%, #3a3a37 80%, transparent) 1;
+        }
+        .band-raised::before {
+            inset: -20%;
+            background:
+                radial-gradient(520px 320px at 22% 18%, rgba(255, 95, 31, 0.08), transparent 70%),
+                radial-gradient(480px 300px at 80% 85%, rgba(255, 95, 31, 0.05), transparent 70%);
+            animation: glow-drift 22s ease-in-out infinite alternate;
+        }
+        .band-raised.glow-right::before {
+            background:
+                radial-gradient(520px 320px at 80% 20%, rgba(255, 95, 31, 0.08), transparent 70%),
+                radial-gradient(420px 280px at 15% 90%, rgba(255, 138, 80, 0.045), transparent 70%);
+        }
+
+        /* Blueprint: engineering grid that fades out at the edges and pans slowly */
+        .band-grid::before {
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(ellipse 65% 70% at 50% 50%, #000 25%, transparent 80%);
+                    mask-image: radial-gradient(ellipse 65% 70% at 50% 50%, #000 25%, transparent 80%);
+            animation: grid-pan 60s linear infinite;
+        }
+        .band-grid::after {
+            inset: 0;
+            background: radial-gradient(600px 340px at 50% 55%, rgba(255, 95, 31, 0.06), transparent 70%);
+        }
+
+        /* Spotlight: one warm pool of light under the content */
+        .band-spot::before {
+            inset: 0;
+            background: radial-gradient(640px 300px at 50% 60%, rgba(255, 95, 31, 0.09), transparent 70%);
+            animation: glow-pulse 8s ease-in-out infinite alternate;
+        }
+
+        /* Horizon: the page closes with a glowing line and a grid floor */
+        .band-horizon::before {
+            inset: auto 0 0 0; height: 70%;
+            background-image:
+                linear-gradient(rgba(255, 95, 31, 0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 95, 31, 0.10) 1px, transparent 1px);
+            background-size: 56px 56px;
+            transform: perspective(420px) rotateX(58deg);
+            transform-origin: 50% 100%;
+            -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+                    mask-image: linear-gradient(to top, #000, transparent 85%);
+            animation: grid-pan 30s linear infinite;
+        }
+        .band-horizon::after {
+            inset: auto 0 0 0; height: 220px;
+            background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(255, 95, 31, 0.14), transparent 70%);
+        }
+
+        @keyframes glow-drift { from { transform: translate(-3%, -2%); } to { transform: translate(3%, 3%); } }
+        @keyframes glow-pulse { from { opacity: 0.65; } to { opacity: 1; } }
+        @keyframes grid-pan   { to { background-position: 0 48px, 48px 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .band::before, .band::after { animation: none !important; }
         }
 
         /* Navbar active link highlight */
@@ -166,6 +232,13 @@
             padding: 0; cursor: zoom-in; text-align: left;
         }
         .g-item.g-big  { grid-column: span 2; grid-row: span 2; }
+        .gallery-grid:not(.expanded) .g-extra { display: none; }
+        .gallery-more {
+            padding: 0.6rem 1.4rem; border-radius: 0.5rem; font-weight: 500; font-size: 0.95rem;
+            border: 1px solid var(--line); background: var(--surface); color: #e5e5e5;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .gallery-more:hover { border-color: #FF5F1F; color: #FF8A50; }
         .g-item.g-tall { grid-row: span 2; }
         .g-item.g-wide { grid-column: span 2; }
         .g-item img {
@@ -180,6 +253,7 @@
         }
         .g-caption strong { color: #fafafa; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
         .g-caption span { color: #FFB088; font-size: 0.75rem; }
+        .g-caption span:empty { display: none; }
         @media (hover: hover) and (pointer: fine) {
             .g-caption { opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
             .g-item:hover .g-caption, .g-item:focus-visible .g-caption { opacity: 1; transform: none; }
@@ -440,6 +514,7 @@
             </div>
         </section>
 
+        <div class="band band-raised">
         <!-- PROJECTS -->
         <section id="projects" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="section-title" data-i18n="projects.heading">Projects</h2>
@@ -488,7 +563,9 @@
                 </div>
             </div>
         </section>
+        </div>
 
+        <div class="band band-grid">
         <!-- SKILLS -->
         <section id="skills" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="section-title" data-i18n="skills.heading">Skills</h2>
@@ -503,6 +580,7 @@
                 </div>
             </div>
         </section>
+        </div>
 
         <!-- CERTIFICATIONS -->
         <section id="certifications" class="max-w-6xl mx-auto px-6 py-12">
@@ -540,6 +618,7 @@
             </div>
         </section>
 
+        <div class="band band-raised glow-right">
         <!-- EXPERIENCE -->
         <section id="experience" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="section-title" data-i18n="exp.heading">Experience & Education</h2>
@@ -628,12 +707,16 @@
                 </div>
             </div>
         </section>
+        </div>
 
         <!-- GALLERY -->
         <section id="gallery" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="section-title" data-i18n="gallery.heading">Gallery</h2>
             <p class="-mt-3 mb-6 text-neutral-400" data-i18n="gallery.intro">Moments from my engineering journey, from Brazil to Portugal.</p>
             <div class="gallery-grid" id="gallery-grid"></div>
+            <div class="text-center mt-8">
+                <button type="button" id="gallery-more" class="gallery-more" aria-controls="gallery-grid" hidden></button>
+            </div>
         </section>
 
         <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
@@ -655,6 +738,7 @@
             </div>
         </dialog>
 
+        <div class="band band-spot">
         <!-- CV -->
         <section id="cv" class="max-w-6xl mx-auto px-6 py-12 text-center">
             <div class="surface cv-card max-w-3xl mx-auto p-8 sm:p-10">
@@ -662,7 +746,9 @@
                 <p class="mt-4 text-neutral-300" data-i18n="cv.available">Available for internships & part-time collaborations.</p>
             </div>
         </section>
+        </div>
 
+        <div class="band band-horizon">
         <!-- CONTACT -->
         <section id="contact" class="max-w-6xl mx-auto px-6 py-12">
             <h2 class="section-title" data-i18n="contact.heading">Contact</h2>
@@ -690,6 +776,7 @@
                 </a>
             </div>
         </section>
+        </div>
 
         <!-- FOOTER -->
         <footer class="border-t border-[#3a3a37] mt-12 py-6">
@@ -1222,6 +1309,8 @@
                 'nav.gallery': 'Gallery',
                 'gallery.heading': 'Gallery',
                 'gallery.intro': 'Moments from my engineering journey, from Brazil to Portugal.',
+                'gallery.more': 'Show all photos',
+                'gallery.less': 'Show fewer',
                 'footer.text': '© 2026 Vitor Ladeira · Built with HTML & Tailwind',
                 'typed.strings': ['Aerospace Engineer (WIP)', 'Web Developer', 'CAD Designer', 'Data Analyst', 'Problem Solver'],
             },
@@ -1274,6 +1363,8 @@
                 'nav.gallery': 'Galeria',
                 'gallery.heading': 'Galeria',
                 'gallery.intro': 'Momentos do meu percurso na engenharia, do Brasil a Portugal.',
+                'gallery.more': 'Ver todas as fotos',
+                'gallery.less': 'Ver menos',
                 'footer.text': '© 2026 Vitor Ladeira · Desenvolvido com HTML & Tailwind',
                 'typed.strings': ['Engenheiro Aeroespacial (WIP)', 'Desenvolvedor Web', 'Designer CAD', 'Analista de Dados', 'Resolução de Problemas'],
             },
@@ -1326,6 +1417,8 @@
                 'nav.gallery': 'Galerie',
                 'gallery.heading': 'Galerie',
                 'gallery.intro': 'Momente aus meinem Ingenieurweg, von Brasilien nach Portugal.',
+                'gallery.more': 'Alle Fotos anzeigen',
+                'gallery.less': 'Weniger anzeigen',
                 'footer.text': '© 2026 Vitor Ladeira · Erstellt mit HTML & Tailwind',
                 'typed.strings': ['Luft- und Raumfahrtingenieur (WIP)', 'Webentwickler', 'CAD-Designer', 'Datenanalyst', 'Problemlöser'],
             },
@@ -1378,6 +1471,8 @@
                 'nav.gallery': 'Galerie',
                 'gallery.heading': 'Galerie',
                 'gallery.intro': 'Moments de mon parcours d\'ingénieur, du Brésil au Portugal.',
+                'gallery.more': 'Voir toutes les photos',
+                'gallery.less': 'Voir moins',
                 'footer.text': '© 2026 Vitor Ladeira · Développé avec HTML & Tailwind',
                 'typed.strings': ['Ingénieur Aérospatial (WIP)', 'Développeur Web', 'Designer CAO', 'Analyste de données', 'Résolution de problèmes'],
             },
@@ -1430,6 +1525,8 @@
                 'nav.gallery': 'Galería',
                 'gallery.heading': 'Galería',
                 'gallery.intro': 'Momentos de mi trayectoria en ingeniería, de Brasil a Portugal.',
+                'gallery.more': 'Ver todas las fotos',
+                'gallery.less': 'Ver menos',
                 'footer.text': '© 2026 Vitor Ladeira · Desarrollado con HTML & Tailwind',
                 'typed.strings': ['Ingeniero Aeroespacial (WIP)', 'Desarrollador Web', 'Diseñador CAD', 'Analista de datos', 'Resolución de problemas'],
             },
@@ -1463,22 +1560,47 @@
         // ============ GALLERY ============
         // To add a photo: drop the file in assets/gallery/ and add one line here.
         // size: 'big' (2x2), 'tall' (1x2), 'wide' (2x1) or omit for a normal tile.
+        // tag: small orange line under the caption (place · year); '' hides it.
         // caption: a string, or one text per language (falls back to English).
+        // Tiles shown before "Show all photos"; pick a number that fills whole rows
+        const GALLERY_VISIBLE = 8;
         const GALLERY = [
-            { src: 'assets/gallery/photo-01.webp', size: 'big',  date: '06/2026',
-              caption: { en: 'Rocket launch day', pt: 'Dia de lançamento do rocket', de: 'Tag des Raketenstarts', fr: 'Jour du lancement de la fusée', es: 'Día del lanzamiento del cohete' } },
-            { src: 'assets/gallery/photo-02.webp', size: 'tall', date: '12/2026',
-              caption: { en: 'Ball-collecting robot in the arena', pt: 'Robô recolhedor de bolas na arena', de: 'Ballsammelroboter in der Arena', fr: 'Robot ramasseur de balles dans l\'arène', es: 'Robot recolector de pelotas en la arena' } },
-            { src: 'assets/gallery/photo-03.webp', date: '2022',
-              caption: { en: 'Cessna model build — PUC Minas', pt: 'Montagem do Cessna — PUC Minas', de: 'Bau des Cessna-Modells — PUC Minas', fr: 'Construction du Cessna — PUC Minas', es: 'Montaje del Cessna — PUC Minas' } },
-            { src: 'assets/gallery/photo-04.webp', date: '09/2025',
-              caption: { en: 'First semester at UMinho', pt: 'Primeiro semestre na UMinho', de: 'Erstes Semester an der UMinho', fr: 'Premier semestre à l\'UMinho', es: 'Primer semestre en la UMinho' } },
-            { src: 'assets/gallery/photo-05.webp', size: 'wide', date: '2021–2022',
-              caption: { en: 'Exchange year in Albuquerque, USA', pt: 'Intercâmbio em Albuquerque, EUA', de: 'Austauschjahr in Albuquerque, USA', fr: 'Année d\'échange à Albuquerque, États-Unis', es: 'Intercambio en Albuquerque, EE. UU.' } },
-            { src: 'assets/gallery/photo-06.webp', date: '2026',
-              caption: { en: 'Rocket team assembling the airframe', pt: 'Equipa a montar a estrutura do rocket', de: 'Raketenteam beim Zusammenbau', fr: 'L\'équipe assemble la fusée', es: 'El equipo montando el cohete' } },
-            { src: 'assets/gallery/photo-07.webp', date: '2026',
-              caption: { en: 'Campus life in Guimarães', pt: 'Vida no campus em Guimarães', de: 'Campusleben in Guimarães', fr: 'Vie sur le campus à Guimarães', es: 'Vida en el campus en Guimarães' } },
+            { src: 'assets/gallery/cessna-model-finished.webp', size: 'big', tag: 'PUC Minas · 2022',
+              caption: { en: 'Taxiing Cessna scale model, finished', pt: 'Maquete do Cessna concluída', de: 'Fertiges Cessna-Rollmodell', fr: 'Maquette du Cessna terminée', es: 'Maqueta del Cessna terminada' } },
+            { src: 'assets/gallery/rocket-launch.webp', size: 'tall', tag: 'UMinho · 2026',
+              caption: { en: 'Our rocket on the launch rail', pt: 'O nosso foguete na rampa de lançamento', de: 'Unsere Rakete auf der Startschiene', fr: 'Notre fusée sur la rampe de lancement', es: 'Nuestro cohete en la rampa de lanzamiento' } },
+            { src: 'assets/gallery/wind-tunnel-model.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: 'Learjet model in the wind tunnel', pt: 'Modelo do Learjet no túnel de vento', de: 'Learjet-Modell im Windkanal', fr: 'Maquette de Learjet en soufflerie', es: 'Modelo del Learjet en el túnel de viento' } },
+            { src: 'assets/gallery/learjet-hangar-pucminas.webp', size: 'wide', tag: 'PUC Minas',
+              caption: { en: 'Learjet in the aeronautics hangar', pt: 'Learjet no hangar de aeronáutica', de: 'Learjet im Luftfahrt-Hangar', fr: 'Learjet dans le hangar aéronautique', es: 'Learjet en el hangar de aeronáutica' } },
+            { src: 'assets/gallery/robot-prototype-stm32.webp', size: 'tall', tag: 'UMinho · 2026',
+              caption: { en: 'Robot prototype: motor tests on STM32', pt: 'Protótipo do robô: testes de motores em STM32', de: 'Roboterprototyp: Motortests mit STM32', fr: 'Prototype du robot : tests moteurs sur STM32', es: 'Prototipo del robot: pruebas de motores en STM32' } },
+            { src: 'assets/gallery/learjet-engine.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: 'Learjet turbojet opened for inspection', pt: 'Turbojato do Learjet aberto para inspeção', de: 'Learjet-Strahltriebwerk zur Inspektion geöffnet', fr: 'Turboréacteur du Learjet ouvert pour inspection', es: 'Turborreactor del Learjet abierto para inspección' } },
+            { src: 'assets/gallery/vibration-test-rig.webp', tag: 'PUC Minas',
+              caption: { en: 'Vibration test rig with HBM data acquisition', pt: 'Bancada de vibrações com aquisição de dados HBM', de: 'Schwingungsprüfstand mit HBM-Messtechnik', fr: 'Banc d’essai vibratoire avec acquisition HBM', es: 'Banco de vibraciones con adquisición HBM' } },
+            { src: 'assets/gallery/tensile-test-curves.webp', tag: 'PUC Minas',
+              caption: { en: 'Stress–strain curves from steel tensile tests', pt: 'Curvas tensão–deformação de ensaios de tração em aço', de: 'Spannungs-Dehnungs-Kurven aus Zugversuchen an Stahl', fr: 'Courbes contrainte–déformation d’essais de traction', es: 'Curvas tensión–deformación de ensayos de tracción' } },
+            { src: 'assets/gallery/rocket-printed-parts.webp', size: 'tall', tag: 'UMinho · 2026',
+              caption: { en: '3D-printed nose cone and fins', pt: 'Ogiva e aletas impressas em 3D', de: 'Nasenkonus und Finnen aus dem 3D-Drucker', fr: 'Ogive et ailerons imprimés en 3D', es: 'Ojiva y aletas impresas en 3D' } },
+            { src: 'assets/gallery/lathe-machining-shaft.webp', size: 'tall', tag: '',
+              caption: { en: 'Turning a steel shaft on the lathe', pt: 'Torneamento de um eixo de aço', de: 'Drehen einer Stahlwelle', fr: 'Tournage d’un arbre en acier', es: 'Torneado de un eje de acero' } },
+            { src: 'assets/gallery/hardness-test-4140-steel.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: 'Hardness test on 4140 steel', pt: 'Ensaio de dureza em aço 4140', de: 'Härteprüfung an 4140-Stahl', fr: 'Essai de dureté sur acier 4140', es: 'Ensayo de dureza en acero 4140' } },
+            { src: 'assets/gallery/cessna-model-wiring.webp', size: 'tall', tag: 'PUC Minas · 2022',
+              caption: { en: 'Wiring the Cessna’s servos and Arduino', pt: 'Ligação dos servos e do Arduino do Cessna', de: 'Verkabelung von Servos und Arduino im Cessna', fr: 'Câblage des servos et de l’Arduino du Cessna', es: 'Cableado de servos y Arduino del Cessna' } },
+            { src: 'assets/gallery/vickers-microhardness.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: 'Vickers microhardness test', pt: 'Ensaio de microdureza Vickers', de: 'Vickers-Mikrohärteprüfung', fr: 'Essai de microdureté Vickers', es: 'Ensayo de microdureza Vickers' } },
+            { src: 'assets/gallery/microstructure-microhardness.webp', size: 'tall', tag: 'PUC Minas · 2024',
+              caption: { en: 'Steel microstructure under the microscope', pt: 'Microestrutura de aço ao microscópio', de: 'Stahlgefüge unter dem Mikroskop', fr: 'Microstructure d’acier au microscope', es: 'Microestructura de acero al microscopio' } },
+            { src: 'assets/gallery/3d-printing-rocket-part.webp', size: 'tall', tag: '',
+              caption: { en: '3D printing a prototype part', pt: 'Impressão 3D de uma peça protótipo', de: '3D-Druck eines Prototypteils', fr: 'Impression 3D d’une pièce prototype', es: 'Impresión 3D de una pieza prototipo' } },
+            { src: 'assets/gallery/reprap-3d-printing.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: '3D printing on a RepRap', pt: 'Impressão 3D numa RepRap', de: '3D-Druck auf einem RepRap', fr: 'Impression 3D sur une RepRap', es: 'Impresión 3D en una RepRap' } },
+            { src: 'assets/gallery/cessna-servo-controls.webp', size: 'tall', tag: 'PUC Minas · 2022',
+              caption: { en: 'Servo-actuated control surfaces', pt: 'Superfícies de controlo atuadas por servos', de: 'Servobetätigte Steuerflächen', fr: 'Gouvernes actionnées par servos', es: 'Superficies de control accionadas por servos' } },
+            { src: 'assets/gallery/heat-treatment-samples.webp', size: 'tall', tag: 'PUC Minas',
+              caption: { en: 'Samples fresh out of heat treatment', pt: 'Amostras acabadas de sair do tratamento térmico', de: 'Proben direkt nach der Wärmebehandlung', fr: 'Échantillons à la sortie du traitement thermique', es: 'Muestras recién salidas del tratamiento térmico' } },
         ];
         let galleryLang = 'en';
         const capText = (item) => typeof item.caption === 'string' ? item.caption : (item.caption[galleryLang] || item.caption.en);
@@ -1490,20 +1612,37 @@
             grid.replaceChildren(...GALLERY.map((item, i) => {
                 const b = document.createElement('button');
                 b.type = 'button';
-                b.className = 'g-item' + (item.size ? ' g-' + item.size : '');
-                b.setAttribute('aria-label', capText(item) + (item.date ? ', ' + item.date : ''));
+                b.className = 'g-item' + (item.size ? ' g-' + item.size : '') + (i >= GALLERY_VISIBLE ? ' g-extra' : '');
+                b.setAttribute('aria-label', capText(item) + (item.tag ? ', ' + item.tag : ''));
                 const img = document.createElement('img');
                 img.src = item.src; img.alt = capText(item); img.loading = 'lazy'; img.decoding = 'async';
                 const cap = document.createElement('span');
                 cap.className = 'g-caption';
                 const t = document.createElement('strong'); t.textContent = capText(item);
-                const d = document.createElement('span'); d.textContent = item.date || '';
+                const d = document.createElement('span'); d.textContent = item.tag || '';
                 cap.append(t, d);
                 b.append(img, cap);
                 b.addEventListener('click', () => openLightbox(i));
                 return b;
             }));
+            updateGalleryMore();
         }
+        function updateGalleryMore() {
+            const btn = document.getElementById('gallery-more');
+            const grid = document.getElementById('gallery-grid');
+            if (!btn || !grid) return;
+            btn.hidden = GALLERY.length <= GALLERY_VISIBLE;
+            const open = grid.classList.contains('expanded');
+            const t = translations[galleryLang] || translations.en;
+            btn.textContent = open ? t['gallery.less'] : t['gallery.more'] + ' (' + GALLERY.length + ')';
+            btn.setAttribute('aria-expanded', open);
+        }
+        document.getElementById('gallery-more')?.addEventListener('click', () => {
+            const grid = document.getElementById('gallery-grid');
+            const open = grid.classList.toggle('expanded');
+            updateGalleryMore();
+            if (!open) document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        });
 
         const lb = document.getElementById('lightbox');
         let lbIndex = 0;
@@ -1513,7 +1652,7 @@
             const img = document.getElementById('lb-img');
             img.src = item.src; img.alt = capText(item);
             document.getElementById('lb-title').textContent = capText(item);
-            document.getElementById('lb-date').textContent = item.date || '';
+            document.getElementById('lb-date').textContent = item.tag || '';
             document.getElementById('lb-count').textContent = (lbIndex + 1) + ' / ' + GALLERY.length;
         }
         function openLightbox(i) {
